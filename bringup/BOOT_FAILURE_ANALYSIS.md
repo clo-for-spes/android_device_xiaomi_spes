@@ -4,7 +4,7 @@ The supplied console comes from Linux 4.19.325-vauxite built on 2026-12-15. The 
 
 ## Immediate reboot cause
 
-At console line 1602, NetBpfLoad reports that Android 25Q2 requires kernel 5.4. At console line 1702, init restarts the system with bpfloader-failed. The current Android 17 Connectivity source also raises the minimum to 5.10 at 25Q4. Permissive SELinux does not affect either version check.
+At console line 1603, NetBpfLoad reports that Android 25Q2 requires kernel 5.4. At console line 1702, init restarts the system with bpfloader-failed. The current Android 17 Connectivity source also raises the minimum to 5.10 at 25Q4. Permissive SELinux does not affect either version check.
 
 ## Source fix under validation
 
@@ -24,3 +24,13 @@ Host tests exercised 4.19 with and without the opt-in, plus 4.14, 5.4 and 5.10. 
 ## Requested diagnostic build
 
 The eng lunch target is penguin_spes-cp2a-eng. Only eng adds androidboot.selinux=permissive. The userdebug and user configurations remain enforcing. The user requested rbe_auto for all subsequent builds. Policy compilation and VINTF checks remain enabled. The source tree is being restored in this workspace because the prior complete Android checkout is no longer present.
+
+## LG reference review
+
+The manifest commit f540de91790715537d220e190245f1e7870a1eb4 selects v60-archive/android_kernel_lge_sm8250 at aospa, whose Makefile reports 4.19.325. Its UAPI includes BPF_LINK_CREATE, BPF_MAP_TYPE_DEVMAP_HASH, BPF_MAP_TYPE_RINGBUF and BPF_PROG_TYPE_SK_LOOKUP. Those newer interfaces are absent from the selected spes kernel. The separate aospa_kernel_lge_prebuilt-sm8250 repository contains a Linux 5.15.220 Image.gz and cannot be used to infer the source kernel version.
+
+The penguin17 timelm product sets ro.bpf.kver_override=5.10.239. AOSPA calcite Connectivity implements this property. Penguin celerity Connectivity does not. Merely copying the product property would have no effect here. Backporting the override without its associated kernel interfaces would advertise capabilities the spes kernel does not have. The current opt-in compatibility patch instead preserves real version detection and selects the older network feature path.
+
+The LG manifest uses vauxite-865 display/media/audio and calcite legacy GPS/thermal variants. The spes port already retains that Qualcomm generation for display/media and the Bengal audio override. No LG partition, module, charging or firmware settings were imported.
+
+The log's early-init entrypoint denial is addressed by labeling /vendor/bin/init.qti.early_init.sh as vendor_qti_init_shell_exec in the device policy. The new read-only networking property also has an explicit system policy type.
