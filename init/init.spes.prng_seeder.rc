@@ -1,0 +1,8 @@
+# Wait for ueventd to create the real hardware RNG node during coldboot.
+# Keep the platform seeder's identity, socket and hardware entropy source.
+service prng_seeder /system/bin/prng_seeder --timeout-ms 30000 --retry-interval-ms 100
+    override
+    user prng_seeder
+    group prng_seeder
+    stdio_to_kmsg
+    socket prng_seeder stream+listen 0666 prng_seeder prng_seeder

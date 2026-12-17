@@ -66,3 +66,7 @@ The packaged kernel contains the actual build configuration including software P
 ## After-flash first-stage diagnostics
 
 Confirmed a shared init command-line parser bug using sizeof(std::string) instead of its length, producing the observed malformed recovery reboot target. Fix in system/core is required outside device repositories. Enable printk.devkmsg=on only for eng to preserve fatal output after the kernel default ten-message burst. The original first-stage failure remains unidentified. See AFTER_FLASH_REVIEW.md.
+
+## PRNG coldboot race from after-initdiag capture
+
+First stage now completes and APEX decompression progresses through 10.38 seconds. No terminal reboot/panic is captured. Fix confirmed prng_seeder one-shot open before ueventd coldboot by a device-local system_ext service override waiting up to 30 seconds for the real hardware RNG. Preserve entropy source and service permissions. Init script verifier and whitespace checks pass. Rebuild and device validation pending. Sensor RPC retry spam remains unresolved and is not proven causal. See AFTER_INITDIAG_REVIEW.md.

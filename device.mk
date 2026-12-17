@@ -139,6 +139,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     init.device.rc
 
+# The legacy kernel's hardware RNG node can appear late during coldboot.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/init.spes.prng_seeder.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.spes.prng_seeder.rc
+
 # Sensors
 PRODUCT_PACKAGES += \
     sensors.xiaomi
