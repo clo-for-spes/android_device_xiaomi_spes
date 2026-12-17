@@ -1,0 +1,23 @@
+{
+  "kernel_commit": "4fe873f57dbeddcd2ebc97c2129ac6375c7844a6",
+  "artifacts": [
+    {
+      "path": "out/spes-kernel-check/arch/arm64/boot/Image.gz",
+      "size": 18248438,
+      "sha256": "b654022e06508de3328ac203febdd4f70c895f1522078ea1191187e0ede3f666"
+    },
+    {
+      "path": "out/spes-kernel-check/drivers/video/backlight/lcd.ko",
+      "size": 194240,
+      "sha256": "42be26ef6636ad98c55752a05541a22bb64d4a4681ecb64964de00a85bc9f961"
+    },
+    {
+      "path": "out/spes-kernel-check/net/ipv4/tcp_bic.ko",
+      "size": 361088,
+      "sha256": "b762ad4a7984b9868873382c443995f5fd59770afe4443321a88aa5945cf72e5"
+    }
+  ],
+  "kernel_build": "passed",
+  "full_eng_ota": "failed during Soong analysis due to incomplete platform checkout",
+  "boot_test": "not performed"
+}
