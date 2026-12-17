@@ -35,7 +35,17 @@ getprop ro.build.fingerprint > "$capture_dir/fingerprint.txt"
 sync
 
 # Three files of at most about 256 KiB each, plus one kernel snapshot.
-logcat -b all -v threadtime -f "$capture_dir/logcat.txt" -r 256 -n 2 &
+(
+    logger_wait=0
+    while [ "$(getprop init.svc.logd)" != running ]; do
+        logger_wait=$((logger_wait + 1))
+        [ "$logger_wait" -lt 60 ] || exit 1
+        sleep 1
+    done
+    # Allow the newly started daemon to finish bringing up its reader socket.
+    sleep 1
+    exec logcat -b all -v threadtime -f "$capture_dir/logcat.txt" -r 256 -n 2
+) &
 logcat_pid=$!
 trap 'kill "$logcat_pid" 2>/dev/null' EXIT
 say "recorder started in $capture_dir"
