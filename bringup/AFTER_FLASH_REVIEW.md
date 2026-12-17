@@ -24,4 +24,12 @@ The original first-stage fatal condition is not recorded. Do not attribute it to
 
 ## Validation
 
-Source diff whitespace checks pass. Rebuild and on-device validation are pending. A successful compilation does not establish boot success.
+Source diff whitespace checks pass. Complete OTA rebuild succeeded as recorded below. On-device validation remains pending.
+
+## Rebuild result
+
+Complete penguin_spes-cp2a-eng otapackage build succeeded using rbe_auto at 2026-12-17 18:46:23 UTC, exit 0, duration 11:57. VINTF reported COMPATIBLE. Packaged vendor_boot command line includes androidboot.selinux=permissive and printk.devkmsg=on. Both init stages and recovery ramdisk rebuilt successfully.
+
+OTA is out/target/product/spes/PenguinOS-spes-Android17-eng-initdiag-20261217.zip, 1640679153 bytes. Original input artifacts are retained. RBE recorded 123 cache hits, 5 remote executions and 18 local fallbacks. Source commits are system/core 0bc5bbaf3 and device/xiaomi/spes 11287c2. Device boot remains unverified and the original first-stage fatal condition requires a new unrestricted pstore capture.
+
+SHA256 `90eb3d28ccdf123ad6fd52f9f333e93d83831b85fb9683308306c770e02872fa`.
