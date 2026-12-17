@@ -1,11 +1,13 @@
-# Updated spes rebuild result
+# Successful complete eng OTA build
 
-The reference-derived BPF cgroup-storage iteration fix is committed in kernel/xiaomi/sm6225 at 4fe873f57dbeddcd2ebc97c2129ac6375c7844a6. The final kernel validation rebuilt the patched object and completed successfully from that checked-out branch, producing Image.gz, DTBs, lcd.ko and tcp_bic.ko.
+The complete penguin_spes-cp2a-eng OTA build exited 0 on 2026-12-17 at 12:42:40 UTC after 1 hour 53 minutes 40 seconds. rbe_auto was enabled. The final run recorded 106876 remote executions, 279 local fallbacks, 46.69 GB downloaded and 26.08 GB uploaded.
 
-The full penguin_spes-cp2a-eng OTA was attempted with rbe_auto and Ninja. RBE initialized successfully and TARGET_BUILD_VARIANT was eng. Host bootstrap completed. Soong analysis then failed because the platform checkout is incomplete. Undefined modules include avf_build_flags_rust, rust_sysroot_defaults, llvm-build-host-tools-defaults and car-framework-aconfig-libraries. The corresponding required source repositories could not be restored from their pinned CLO revisions through the available endpoints. No missing-dependency bypass was enabled.
+The final artifact is out/target/product/spes/PenguinOS-spes-Android17-eng-permissive-20261217.zip. It is 1640679453 bytes with SHA-256 9203145104dfaa5d60ee6b14d03d594b762f393555dfd96325c27589f93b6545. The original build output penguin_spes-ota.zip has identical bytes. ZIP integrity, OTA VINTF and policy compilation passed. Missing-dependency checks remained enabled.
 
-The initial source-configuration errors for Qualcomm core-utils, Qualcomm display and PGO profiles were resolved through targeted sync retries. The remaining failure is preserved in spes-eng-final-error.log and the accumulated log is spes-eng-build.log.
+OTA metadata declares Android 17, SDK 37, eng, AB OTA, spes and spesn, and development test keys. The packaged vendor_boot image was unpacked and its command line contains androidboot.selinux=permissive. The extracted boot kernel matches the staged integrated kernel. The staged networking APEX loader contains the explicit legacy-kernel path and the system build properties enable ro.bpf.legacy_kernel=true. The early-init executable label is installed. lcd.ko and tcp_bic.ko are staged under system/lib/modules.
 
-No updated boot image or OTA ZIP was produced. The standalone kernel archive does not include the new userspace networking fix and must not be presented as a complete boot-loop fix. Android compilation, VINTF/SELinux validation of the updated userspace image and on-device verification remain pending.
+The candidate boot fixes include the real-kernel legacy networking path, the early-init SELinux label, and the reference-derived BPF cgroup-storage end-of-list fix. Physical boot, mobile data, Wi-Fi, VPN, tethering, camera, encryption, NFC and installation have not been tested with this new image. Gatekeeper and Keymaster ownership aborts from the supplied logs still require on-device verification after the immediate boot-loop fix.
 
-The boot-log evidence, compatibility decisions, local commits and patch files are preserved in the source bundle. The requested permissive mode is restricted to eng. Userdebug remains enforcing.
+Required unavailable CLO platform snapshots were replaced with pinned clean local Android 17/26Q2 revisions through .repo/local_manifests/spes-build-fallbacks.xml. The base manifest remains unchanged. PLATFORM_FALLBACKS.md lists exact replacements. These platform substitutions extend beyond device-specific sources and require device validation. They allowed the full build to complete. Older blocker notes describe prior attempts and are superseded by this result.
+
+Logs and checks are spes-eng-build.log, the .sha256 sidecar and SPES_ENG_REBUILD_RESULT.json.

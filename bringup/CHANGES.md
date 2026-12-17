@@ -60,3 +60,5 @@ The packaged kernel contains the actual build configuration including software P
 
 * Restored absent Android 17/26Q2 platform and toolchain checkouts through spes-build-fallbacks.xml after the original CLO pins remained inaccessible. The base manifest is unchanged. Exact replacement revisions are in PLATFORM_FALLBACKS.md. These platform substitutions require full compilation and hardware validation.
 * Repaired interrupted SwiftShader and VIXL index/checkouts from their existing pinned commits. Restored the standard remoteexecution-client module alongside the helper's untracked buildbuddyfix client. Missing-dependency checks remain enabled.
+
+* Complete permissive eng OTA succeeded on 2026-12-17 using rbe_auto. Verified ZIP integrity, VINTF compatibility, packaged permissive command line, legacy networking loader and integrated kernel. See SPES_ENG_REBUILD_RESULT.md for the artifact, checksum, platform substitutions and hardware test limitations.
