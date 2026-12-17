@@ -1,1 +1,3 @@
 persist.oled.                   u:object_r:persist_oled_prop:s0
+
+ro.bpf.legacy_kernel u:object_r:spes_bpf_config_prop:s0 exact bool
