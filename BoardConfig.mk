@@ -60,3 +60,8 @@ include vendor/xiaomi/spes/BoardConfigVendor.mk
 
 # Inherit from sm6225-common
 include device/xiaomi/sm6225-common/BoardConfigCommon.mk
+
+# Requested diagnostic image. Production and userdebug builds stay enforcing.
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
