@@ -62,3 +62,7 @@ The packaged kernel contains the actual build configuration including software P
 * Repaired interrupted SwiftShader and VIXL index/checkouts from their existing pinned commits. Restored the standard remoteexecution-client module alongside the helper's untracked buildbuddyfix client. Missing-dependency checks remain enabled.
 
 * Complete permissive eng OTA succeeded on 2026-12-17 using rbe_auto. Verified ZIP integrity, VINTF compatibility, packaged permissive command line, legacy networking loader and integrated kernel. See SPES_ENG_REBUILD_RESULT.md for the artifact, checksum, platform substitutions and hardware test limitations.
+
+## After-flash first-stage diagnostics
+
+Confirmed a shared init command-line parser bug using sizeof(std::string) instead of its length, producing the observed malformed recovery reboot target. Fix in system/core is required outside device repositories. Enable printk.devkmsg=on only for eng to preserve fatal output after the kernel default ten-message burst. The original first-stage failure remains unidentified. See AFTER_FLASH_REVIEW.md.

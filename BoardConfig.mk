@@ -64,4 +64,6 @@ include device/xiaomi/sm6225-common/BoardConfigCommon.mk
 # Requested diagnostic image. Production and userdebug builds stay enforcing.
 ifeq ($(TARGET_BUILD_VARIANT),eng)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+# Preserve first-stage fatal diagnostics on the 4.19 kernel's /dev/kmsg.
+BOARD_KERNEL_CMDLINE += printk.devkmsg=on
 endif
