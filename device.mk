@@ -143,6 +143,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.spes.prng_seeder.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.spes.prng_seeder.rc
 
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/init.spes.boot_capture.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.spes.boot_capture.rc \
+    $(LOCAL_PATH)/init/spes-boot-capture.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/spes-boot-capture.sh
+endif
+
 # Sensors
 PRODUCT_PACKAGES += \
     sensors.xiaomi

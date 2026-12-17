@@ -74,3 +74,7 @@ First stage now completes and APEX decompression progresses through 10.38 second
 ## After-prngfix phone capture
 
 APEX activation succeeds with 40 packages, classpath and art_boot complete, then odsign requests a signing key through keystore. The captured log ends before key-generation completion. No recorded fatal/reset reason and no PRNG timeout exhaustion. Document findings in AFTER_PRNGFIX_REVIEW.md. No speculative runtime changes or new build from these logs.
+
+## Persistent eng diagnostics after inconclusive pstore
+
+Add an eng-only early-init recorder saving bounded logcat, kernel snapshots, properties and process wait states under /metadata/spes-boot-debug. Increase the eng kernel ring using log_buf_len=1M. Recovery can read this trace without decrypting userdata. Keep signing/encryption and normal init sequencing intact. Shell and init verifier pass; full RBE build pending. See BOOT_CAPTURE.md.

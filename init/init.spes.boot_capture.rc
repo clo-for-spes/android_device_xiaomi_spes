@@ -1,0 +1,11 @@
+# Only installed in the requested permissive eng diagnostic product.
+on early-init
+    start spes_boot_capture
+
+service spes_boot_capture /system/bin/sh /system_ext/bin/spes-boot-capture.sh
+    disabled
+    oneshot
+    user root
+    group root log readproc
+    seclabel u:r:su:s0
+    stdio_to_kmsg

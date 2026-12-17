@@ -66,4 +66,5 @@ ifeq ($(TARGET_BUILD_VARIANT),eng)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 # Preserve first-stage fatal diagnostics on the 4.19 kernel's /dev/kmsg.
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on
+BOARD_KERNEL_CMDLINE += log_buf_len=1M
 endif
