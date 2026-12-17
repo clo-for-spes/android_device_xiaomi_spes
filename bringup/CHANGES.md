@@ -70,3 +70,7 @@ Confirmed a shared init command-line parser bug using sizeof(std::string) instea
 ## PRNG coldboot race from after-initdiag capture
 
 First stage now completes and APEX decompression progresses through 10.38 seconds. No terminal reboot/panic is captured. Fix confirmed prng_seeder one-shot open before ueventd coldboot by a device-local system_ext service override waiting up to 30 seconds for the real hardware RNG. Preserve entropy source and service permissions. Init script verifier and whitespace checks pass. Rebuild and device validation pending. Sensor RPC retry spam remains unresolved and is not proven causal. See AFTER_INITDIAG_REVIEW.md.
+
+## After-prngfix phone capture
+
+APEX activation succeeds with 40 packages, classpath and art_boot complete, then odsign requests a signing key through keystore. The captured log ends before key-generation completion. No recorded fatal/reset reason and no PRNG timeout exhaustion. Document findings in AFTER_PRNGFIX_REVIEW.md. No speculative runtime changes or new build from these logs.
