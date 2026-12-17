@@ -24,3 +24,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Bootanimation
 TARGET_BOOT_ANIMATION_RES := 1080
+
+# Match the real 4.19 kernel with the legacy networking feature path.
+PRODUCT_SYSTEM_PROPERTIES += ro.bpf.legacy_kernel=true
