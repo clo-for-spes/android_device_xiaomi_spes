@@ -34,3 +34,9 @@ The penguin17 timelm product sets ro.bpf.kver_override=5.10.239. AOSPA calcite C
 The LG manifest uses vauxite-865 display/media/audio and calcite legacy GPS/thermal variants. The spes port already retains that Qualcomm generation for display/media and the Bengal audio override. No LG partition, module, charging or firmware settings were imported.
 
 The log's early-init entrypoint denial is addressed by labeling /vendor/bin/init.qti.early_init.sh as vendor_qti_init_shell_exec in the device policy. The new read-only networking property also has an explicit system policy type.
+
+## Verification and remaining build blocker
+
+Five real-version selection cases and six network API selection cases passed with host property/uname stubs. Both eng lunch forms and the unchanged userdebug/fallback paths passed a shell harness. These checks do not replace Android compilation or an on-device boot.
+
+The requested eng OTA could not be compiled from the incomplete checkout. See SOURCE_SYNC_BLOCKERS.md and spes-eng-build.log. The RBE helper initialized successfully. The new image has not been generated or boot-tested.
