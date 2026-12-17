@@ -40,3 +40,11 @@ The log's early-init entrypoint denial is addressed by labeling /vendor/bin/init
 Five real-version selection cases and six network API selection cases passed with host property/uname stubs. Both eng lunch forms and the unchanged userdebug/fallback paths passed a shell harness. These checks do not replace Android compilation or an on-device boot.
 
 The requested eng OTA could not be compiled from the incomplete checkout. See SOURCE_SYNC_BLOCKERS.md and spes-eng-build.log. The RBE helper initialized successfully. The new image has not been generated or boot-tested.
+
+## Reference-derived spes kernel change
+
+Ported v60-archive/android_kernel_lge_sm8250 commit afc998ea98c8db2d7903950182034bad91a6b801 into the spes kernel. cgroup_storage_get_next_key previously tested a list_next_entry result for NULL, which cannot detect the head of a circular list. The fix uses list_entry_is_head and preserves ENOENT termination. The existing spes list helpers support this change. It is a generic BPF correctness fix, separate from the loader's Android version check.
+
+The LG scheduler touch-boost fix was not imported because the corresponding schedtune_set_touch_boost implementation is absent from the spes kernel. The LG BPF_OBJ_GET correction was not imported because spes already accepts program opens with the corrected behavior.
+
+The patched local_storage.o compiled successfully during a full standalone kernel validation. Image, DTB, module and full Android results are recorded separately after their build completes.
