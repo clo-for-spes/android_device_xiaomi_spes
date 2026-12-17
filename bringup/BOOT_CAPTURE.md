@@ -8,7 +8,7 @@ The service starts independently on early-init, waits up to 60 seconds for /meta
 
 The trace is timing instrumentation, not a boot fix. It consumes a few MiB of metadata and adds periodic I/O. It must be removed from production once the boot issue is understood. Read-only recovery access to metadata may replay its journal to recover committed logs. Do not format metadata.
 
-Validation: shell parser, host_init_verifier and git diff --check pass. Complete OTA build and phone test pending.
+Validation: shell parser, host_init_verifier and git diff --check pass. Complete OTA build succeeded as recorded below; phone test pending.
 
 After flashing the diagnostic OTA, attempt normal boot with the USB cable connected. If it fails, enter recovery and run on the PC:
 
@@ -19,3 +19,13 @@ adb pull /sys/fs/pstore bootcapture-pstore
 ```
 
 ZIP both output directories. The trace identifies its originating boot using boot-id.txt, fingerprint.txt and cmdline.txt. Recovery itself does not install/start this recorder, so entering recovery leaves the preceding normal-boot trace in place. Do not erase data or metadata. No boot success is claimed until tested on the phone.
+
+## Build verification
+
+Build exit 0 at 2026-12-17 20:59:48 UTC, elapsed 38:38, using rbe_auto and penguin_spes-cp2a-eng otapackage. RBE reports 199.85 MB downloaded and one cache hit. Host memory pressure slowed graph generation. No missing-dependency bypass was used.
+
+Artifact out/target/product/spes/PenguinOS-spes-Android17-eng-bootcapture-20261217.zip, 1640658369 bytes. SHA256 `9ce468787e31f649a4f413e4f01db86729f49387a748062fa46265b8a3590a9f`. ZIP integrity passed. Both staged and target-file copies of the recorder match source, including logd readiness waiting. Packaged vendor_boot command line verified with printk.devkmsg=on, androidboot.selinux=permissive and log_buf_len=1M. Shell and host init verifier checks pass. Mocked-host execution verified missing-metadata and low-space guards, snapshot creation, unrelated-file preservation, logd readiness worker and boot-completion exit. These tests do not validate hardware behavior or prove boot success.
+
+Source commits 65bbf46 and 94b9f77. Per-attempt build log spes-bootcapture-build.log. Diagnostic instrumentation is ready for a phone test; no fix to the unresolved signing/key-generation stage is claimed.
+
+Verified Gofile upload https://gofile.io/d/LMhv8qFc
