@@ -22,3 +22,13 @@ No terminal reboot request, kernel panic, native fatal signal, netbpfload failur
 Collect persisted /data/tombstones, /data/anr and the specific /data/misc/odsign/metrics directory from recovery if accessible. Do not collect the entire /data/misc/odsign directory, which also holds signing material. Missing files are useful absence reports, not instructions to create them. A longer live normal-boot log would be needed to establish a persistent wait or later crash if no persisted diagnostics exist.
 
 No runtime source changes or new rebuild were made solely from this capture. Earlier builds remain diagnostic, with boot success unverified.
+
+## Recovery kernel capture received afterward
+
+Input /home/ubuntu/after-prngfix-recovery-kernel.txt, 128627 bytes, 1499 lines. Retained normalized copy recovery-kernel-decoded.txt. This is current recovery-session dmesg, ranging from 5.953424 to 275.904613 seconds, rather than the previous failed Android boot. Early startup and PMIC reset-reason lines are not present in the retained buffer. Source configuration CONFIG_LOG_BUF_SHIFT=17 provides a 128 KiB kernel ring, which is approximately the size of this capture. Continuous battery/charger messages have displaced earlier records.
+
+No panic, watchdog, boot-reason, device-mapper, F2FS, metadata or userdata diagnostics appear in the retained text. Recurring DS28E16 battery-authentication reset failures and amplifier firmware lookup failures are visible, but recovery continues running for over four minutes; these messages do not establish the normal-boot reset cause. A USB ADB symlink reports File exists while ADB remains usable.
+
+The user's recovery commands independently establish that /data is unmounted and no /dev/block/dm-* or mapper nodes exist. This dmesg does not establish why mappings were not created and does not show a failed userdata mount. Missing /data directories cannot be treated as evidence of absent crash dumps or damaged userdata.
+
+Conclusion remains that previous normal-boot evidence reached odsign key generation without captured completion or terminal reset. Current recovery dmesg adds no cause for that failure. No runtime changes or rebuild are justified by these recovery messages alone.
