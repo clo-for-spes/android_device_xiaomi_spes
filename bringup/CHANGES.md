@@ -90,3 +90,7 @@ Fresh slot-A trace ends at 6.78 seconds during CAPEX decompression, before odsig
 ## Critical healthd BPF filter compatibility
 
 Retry proves Rust test gate works. The vendor critical healthd filter then fails the 4.19 verifier on a loop and reboots after its 20-second failure delay. Force unrolling and move safe zero padding initialization outside the loop, preserving the full scan window and critical policy. Generated code has 3607 slots, no CFG cycles or JMP32; 24665 native semantic comparisons pass. Shared hardware/interfaces source fix required. See HEALTH_FILTER_BPF_REVIEW.md. Full OTA pending.
+
+## System-server restart on boot animation
+
+Health BPF fix passes and bpf.progs_loaded=1. NetworkStatsService initialization repeatedly crashes opening the missing local_net_access map. Legacy API gating suppressed Android 17 maps required by real-SDK Java services. Use actual platform API for both map-loading paths while preserving kernel checks and legacy program selection. See ANIMATION_NETWORK_MAP_REVIEW.md. Complete RBE rebuild pending.
