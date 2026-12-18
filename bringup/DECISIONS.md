@@ -63,3 +63,7 @@ See RINGBUFPORT_PHONE_REVIEW.md for exact image/kernel hashes and limitations.
 ## Match netd initialization to the explicit networking backport
 
 Kernel #2 now passes NetBpfLoad on the phone. Its next reset is proven to be netd1shot SIGABRT at the separate 25Q2 minimum-kernel check. Permit the same legacyRingbufOutput capability used by the loader in BpfHandler, preserving subsequent real-kernel map/program/cgroup validation and failure behavior. Shared Connectivity commit e67a5c0a09 is necessary because device configuration cannot override the native library guard. Deliver the full OTA for its updated Tethering APEX.
+
+## Gate unsupported loopback telemetry and adapt mapped allocations to 4.19
+
+The program path explicitly remains 25Q2 without SK_STORAGE. Gate the optional 25Q4 loopback telemetry collector on that same capability rather than create an unused map or claim newer cross-profile enforcement is implemented. Local-network permission/event support remains enabled. Adapt the LG ring allocator to the actual spes memory manager: PageKmemcg shares _mapcount here but not in the reference tree. Use GFP_KERNEL for user-mapped pages, retaining BPF memlock accounting. See NETDGATE_ANIMATION_REVIEW.md.
