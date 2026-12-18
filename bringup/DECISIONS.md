@@ -38,3 +38,7 @@ Sehraan prebuilt at 9d52dcd6724740422eda15b5f25132ffa0d17f20 contains Linux sour
 ## Confirmed Rust BPF loader compatibility failure, December 18
 
 Restore the ring-buffer test object's original kernel 5.10 minimum in the Rust loader. Preserve critical=true and normal loader failure policy for supported kernels. Prefer this source-level version gate over a large ring-buffer/BPF helper kernel backport: the existing C program already declared this minimum, the 4.19 kernel rejects the unsupported map, and the test has no hardware functionality. Do not spoof kernel version or remove BPF checks. The shared system/bpf loader change is needed because device packaging cannot repair its lost object-version semantics.
+
+## Healthd BPF filter on the 4.19 verifier
+
+Keep the critical power-supply filter and restore its intended unrolled scan. Move zero initialization outside the scan to fit 3607 instructions within the legacy 4096 limit without shrinking the 256-byte scan window. Preserve native accept/drop behavior, confirmed by 24665 comparisons. Prefer this small shared hardware/interfaces fix over backporting bounded-loop verifier support into the kernel or disabling the critical filter. The actual Android-generated object passes the structural audit; phone verifier acceptance remains to be tested.

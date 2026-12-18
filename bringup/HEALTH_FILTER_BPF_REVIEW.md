@@ -18,4 +18,12 @@ This changes only C code in the shared health filter. A device-only packaging re
 
 ## Validation
 
-Standalone BPF compilation with matching compiler/include/optimization flags produces 3607 instruction slots. An instruction-level control-flow audit finds no reachable cycles and no JMP32 instructions. Native execution of original and corrected C with a mocked skb-load helper matches on 24665 cases covering all scan offsets, truncated packets, non-power-supply fields and randomized inputs. These checks do not substitute for the phone's verifier. Full OTA build and packaged-object audit pending. Persistent diagnostics remain enabled for the next test.
+Standalone BPF compilation with matching compiler/include/optimization flags produces 3607 instruction slots. An instruction-level control-flow audit finds no reachable cycles and no JMP32 instructions. Native execution of original and corrected C with a mocked skb-load helper matches on 24665 cases covering all scan offsets, truncated packets, non-power-supply fields and randomized inputs. These checks do not substitute for the phone's verifier. Full OTA build and packaged-object audit succeeded as recorded below; phone validation pending. Persistent diagnostics remain enabled for the next test.
+
+## Complete OTA verification
+
+Build exit 0 at 2026-12-18 06:28:47 UTC, duration 07:25, using rbe_auto and penguin_spes-cp2a-eng otapackage. RBE reports 199.85 MB downloaded and one cache hit. ZIP integrity passed. Artifact out/target/product/spes/PenguinOS-spes-Android17-eng-healthbpffix-20261218.zip, 1640705417 bytes, SHA256 `99125e066106a8d40189ca6294c64b4546887f58a9c569e69b360a8c01a8790b`. Build log spes-healthbpffix-build.log. Source hardware/interfaces commit 99118f1d35, branch spes-health-bpf-unroll.
+
+The actual Android-built vendor filter, separately from standalone compilation, has 3607 slots, acyclic reachable CFG, no JMP32, and helper calls only to skb_load_bytes (ID 26). The target-files vendor object matches the installed audited object. Object SHA256 9aedf6748a08960b8f1ef95b82d7fa66c25bb8d724c8c0c3b4693598880265d1. No acceptance by the phone's verifier or successful phone boot is claimed before the next flash test. The earlier Rust-loader version gate remains included.
+
+Verified matching-size Gofile upload https://gofile.io/d/MGEB07oz
