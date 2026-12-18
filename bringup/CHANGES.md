@@ -120,3 +120,5 @@ already built with rbe_auto. See the resolved section of RINGBUFPORT_PHONE_REVIE
 ## Corrected kernel reaches netd startup
 
 Fresh pstore confirms kernel #2 and successful BPF loading, then a native netd1shot abort at the remaining 25Q2 minimum-5.4 check. Align BpfHandler with the existing explicit legacy ring-buffer capability, retaining all map/program/cgroup runtime checks. Connectivity e67a5c0a09. Full rbe_auto OTA rebuild in progress. See KERNEL2_NETD_GATE_REVIEW.md.
+
+Netd gate fix OTA completed via rbe_auto at 15:37:59 UTC, 07:31 duration, 127 remote executions. ZIP integrity and extracted payload boot hash pass; the signed Tethering APEX contains the rebuilt library. Artifact PenguinOS-spes-Android17-eng-netdgatefix-20261218.zip, SHA256 d8cfdc03cec11c9eeb6a2188d5cf0fcd742630a29e6829f863f42ce7cfb1ad7b. Install the full OTA; boot image is unchanged from the already-flashed kernel #2. Phone boot remains unverified.

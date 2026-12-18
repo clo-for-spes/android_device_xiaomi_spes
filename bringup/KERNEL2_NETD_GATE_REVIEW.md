@@ -38,3 +38,42 @@ change libnetd_updatable's native startup check. No generic minimum-kernel
 spoofing or missing dependency setting is used. Full OTA build via rbe_auto
 started at 2026-12-18 15:30:21 UTC; completion pending. Actual successful
 netd startup and Android boot still require a new phone test.
+
+## Complete OTA build result
+
+Build exit 0 at 2026-12-18 15:37:59 UTC, duration 07:31, using
+build-spes-eng.sh (sources rbe_auto) and penguin_spes-cp2a-eng otapackage.
+RBE: 313.32 MB downloaded, 59.36 MB uploaded, 1 cache hit,
+127 remote executions and 18 local fallbacks. No ALLOW_MISSING_DEPENDENCIES.
+Build log: spes-netdgate-build.log.
+
+Artifact: out/target/product/spes/PenguinOS-spes-Android17-eng-netdgatefix-20261218.zip
+Size: 1640665993 bytes.
+SHA256: d8cfdc03cec11c9eeb6a2188d5cf0fcd742630a29e6829f863f42ce7cfb1ad7b.
+ZIP integrity passes. The actual OTA payload boot partition was extracted
+and verified against its manifest hash; it remains
+44b8ec612fcc24cbabf287ea1176e9b6ad74f43360982b2d1118714c64308e20,
+matching both boot partitions already flashed on the phone.
+
+The signed compressed Tethering APEX was independently decompressed and
+extracted. Its lib64/libnetd_updatable.so matches the rebuilt product library:
+SHA256 e1e7df74a97356e8544ff55968cf757e3fef362d1a78c7b11fd0c604ccc46f48,
+Build ID 18a055fc53d7ba643737fc78bdae4ff5. It differs from the aborting phone
+library Build ID 88dad6f6453ab834d51fff0cebb31d57. The target-files SYSTEM
+APEX is byte-identical to the verified product APEX.
+
+Install this complete OTA to apply the native Tethering APEX fix. A boot-only
+flash cannot update that library. Successful netd startup, ring-buffer listener
+initialization and full Android boot remain pending the next phone test.
+
+Sendit full OTA mirror: https://sendit.sh/ycxhM/12uiE.zip (1640665993 bytes reported by upload). Google Drive upload via the configured gdrive rclone remote is in progress at user request.
+
+## Google Drive delivery
+
+Uploaded via the configured gdrive rclone remote to
+miku_servers/PenguinOS-spes/PenguinOS-spes-Android17-eng-netdgatefix-20261218.zip.
+Remote MD5 94174dbec02b9a765a361023365e8b1e matches the local ZIP.
+rclone link enabled public access. An unauthenticated request to the public
+Drive page succeeds and returns the exact artifact filename in its title.
+Public link: https://drive.google.com/file/d/11UKopqokYS0kPnxcLwAEvMMVM96TVoGu/view
+A SHA256 sidecar is stored beside the OTA on Drive.

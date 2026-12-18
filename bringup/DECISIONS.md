@@ -59,3 +59,7 @@ and provide the payload-verified boot.img directly to eliminate the proven
 kernel/userspace mismatch before changing map validation. Do not infer that the
 allocator failed on the new kernel from logs produced by the previous kernel.
 See RINGBUFPORT_PHONE_REVIEW.md for exact image/kernel hashes and limitations.
+
+## Match netd initialization to the explicit networking backport
+
+Kernel #2 now passes NetBpfLoad on the phone. Its next reset is proven to be netd1shot SIGABRT at the separate 25Q2 minimum-kernel check. Permit the same legacyRingbufOutput capability used by the loader in BpfHandler, preserving subsequent real-kernel map/program/cgroup validation and failure behavior. Shared Connectivity commit e67a5c0a09 is necessary because device configuration cannot override the native library guard. Deliver the full OTA for its updated Tethering APEX.
