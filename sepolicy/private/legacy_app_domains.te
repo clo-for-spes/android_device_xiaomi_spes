@@ -3,3 +3,9 @@ typeattribute priv_app spes_legacy_priv_app;
 typeattribute priv_app_36 spes_legacy_priv_app;
 typeattribute platform_app spes_legacy_platform_app;
 typeattribute platform_app_36 spes_legacy_platform_app;
+
+# Qualcomm exports these HAL client attributes to platform policy.
+hal_client_domain(priv_app, vendor_hal_perf)
+hal_client_domain(priv_app_36, vendor_hal_perf)
+hal_client_domain(platform_app, vendor_hal_perf)
+hal_client_domain(platform_app_36, vendor_hal_perf)

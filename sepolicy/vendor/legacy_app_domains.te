@@ -1,10 +1,10 @@
 # Android 17 splits older-target SDK apps into new domains. Preserve the
 # legacy privileged-app performance client and platform-app DPM access.
-hal_client_domain(spes_legacy_priv_app, vendor_hal_perf)
+binder_call(spes_legacy_priv_app, vendor_hal_perf_default)
 allow spes_legacy_platform_app vendor_dpmtcm_socket:sock_file write;
 allow spes_legacy_platform_app vendor_dpmd:unix_stream_socket connectto;
 get_prop(spes_legacy_platform_app, vendor_displayfeature_prop)
-hal_client_domain(spes_legacy_platform_app, vendor_hal_perf)
+binder_call(spes_legacy_platform_app, vendor_hal_perf_default)
 
 # Apps outside the supported perf-client roles probe this optional service.
 # Preserve that boundary while avoiding repeated probe audit noise.
