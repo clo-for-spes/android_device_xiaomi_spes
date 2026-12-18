@@ -94,3 +94,7 @@ Retry proves Rust test gate works. The vendor critical healthd filter then fails
 ## System-server restart on boot animation
 
 Health BPF fix passes and bpf.progs_loaded=1. NetworkStatsService initialization repeatedly crashes opening the missing local_net_access map. Legacy API gating suppressed Android 17 maps required by real-SDK Java services. Use actual platform API for both map-loading paths while preserving kernel checks and legacy program selection. See ANIMATION_NETWORK_MAP_REVIEW.md. Complete RBE rebuild pending.
+
+## Native local-network ring-buffer crash after map fix
+
+Phone test gets past NetworkStatsService but system_server now aborts in LocalNetEventHandler::GetRingbuf opening the kernel-gated local_net_note_op_ringbuf. Local-network permission flag is enabled in cp2a. Current legacy program path is incomplete; do not suppress the listener or claim successful boot. No new speculative build. See NETMAPSFIX_RINGBUF_REVIEW.md.
