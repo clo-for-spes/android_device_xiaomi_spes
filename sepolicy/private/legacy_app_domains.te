@@ -1,0 +1,5 @@
+# Platform-private app types are bound here, then exported by role to vendor.
+typeattribute priv_app spes_legacy_priv_app;
+typeattribute priv_app_36 spes_legacy_priv_app;
+typeattribute platform_app spes_legacy_platform_app;
+typeattribute platform_app_36 spes_legacy_platform_app;

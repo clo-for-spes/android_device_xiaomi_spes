@@ -1,0 +1,3 @@
+# Stable device roles bridging new platform app domains to legacy vendor policy.
+attribute spes_legacy_priv_app;
+attribute spes_legacy_platform_app;
