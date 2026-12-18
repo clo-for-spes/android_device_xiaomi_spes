@@ -116,3 +116,7 @@ been phone-tested. Correct the previous review with exact payload/kernel hashes
 and deliver the verified OTA boot partition for direct current-slot flashing.
 No speculative source ABI patch or unnecessary rebuild. The complete OTA was
 already built with rbe_auto. See the resolved section of RINGBUFPORT_PHONE_REVIEW.md.
+
+## Corrected kernel reaches netd startup
+
+Fresh pstore confirms kernel #2 and successful BPF loading, then a native netd1shot abort at the remaining 25Q2 minimum-5.4 check. Align BpfHandler with the existing explicit legacy ring-buffer capability, retaining all map/program/cgroup runtime checks. Connectivity e67a5c0a09. Full rbe_auto OTA rebuild in progress. See KERNEL2_NETD_GATE_REVIEW.md.
