@@ -42,3 +42,7 @@ Restore the ring-buffer test object's original kernel 5.10 minimum in the Rust l
 ## Healthd BPF filter on the 4.19 verifier
 
 Keep the critical power-supply filter and restore its intended unrolled scan. Move zero initialization outside the scan to fit 3607 instructions within the legacy 4096 limit without shrinking the 256-byte scan window. Preserve native accept/drop behavior, confirmed by 24665 comparisons. Prefer this small shared hardware/interfaces fix over backporting bounded-loop verifier support into the kernel or disabling the critical filter. The actual Android-generated object passes the structural audit; phone verifier acceptance remains to be tested.
+
+## Networking map schema after animation crash
+
+Use actual platform API for BPF map creation in both loader implementations. Java NetworkStatsService follows actual SDK and requires the newer ordinary configuration maps. Retain the legacy opt-in API for compatible program variants, plus existing map kernel bounds and unsupported-map checks. Do not suppress Java initialization exceptions or create placeholder empty maps after the loader. Full Android 17 local-network enforcement is not established on the legacy program path and must be evaluated independently from successful boot.

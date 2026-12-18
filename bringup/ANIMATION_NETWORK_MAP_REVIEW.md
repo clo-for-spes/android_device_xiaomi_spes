@@ -16,4 +16,12 @@ This repairs a producer/consumer map-schema mismatch. It does not establish full
 
 ## Validation
 
-Source checks cover both map paths, their retained kernel bounds and unchanged program gates. Selection boundary checks cover platform 35/37 and kernel 4.19/5.10 for ordinary and kernel-gated maps. git diff --check passes. Full compilation and phone validation pending.
+Source checks cover both map paths, their retained kernel bounds and unchanged program gates. Selection boundary checks cover platform 35/37 and kernel 4.19/5.10 for ordinary and kernel-gated maps. git diff --check passes. Full compilation succeeded as recorded below; phone validation pending.
+
+## Full build result
+
+Complete penguin_spes-cp2a-eng otapackage succeeded using rbe_auto at 2026-12-18 08:27:55 UTC, exit 0, duration 07:49. RBE reports 257.78 MB downloaded, 59.12 MB uploaded, one cache hit and four remote executions. Updated Tethering APEX passed host verifier, linker configuration and apex SELinux checks. ZIP integrity passed. Source Connectivity commit 300570c12d, branch spes-legacy-networking.
+
+OTA out/target/product/spes/PenguinOS-spes-Android17-eng-netmapsfix-20261218.zip, 1640706505 bytes. SHA256 `7a13523ef34e37a7f7e1055d5c6c7236adb6e778bc8b173fe88659f24600f27a`. Per-attempt log spes-netmapsfix-build.log. Persistent diagnostics and both earlier BPF fixes remain included. No phone boot or full local-network policy validation is claimed before testing.
+
+Filebin upload checksum verified: https://filebin.net/j4arwt2sh12tx730/PenguinOS-spes-Android17-eng-netmapsfix-20261218.zip
