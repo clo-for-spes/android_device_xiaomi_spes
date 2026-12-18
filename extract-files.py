@@ -17,6 +17,11 @@ from extract_utils.main import (
     ExtractUtilsModule,
 )
 
+from repair_camera_elf import repair
+
+def fix_camera_load_alignment(ctx, file, file_path, *args, **kwargs):
+    repair(file_path)
+
 namespace_imports = [
     'device/xiaomi/spes',
     'hardware/xiaomi',
@@ -44,7 +49,8 @@ blob_fixups: blob_fixups_user_type = {
         .fix_soname(),
     'vendor/lib64/camera/components/com.qti.node.mialgocontrol.so': blob_fixup()
         .strip_debug_sections()
-        .add_needed('libpiex_shim.so'),
+        .add_needed('libpiex_shim.so')
+        .call(fix_camera_load_alignment),
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
         .patchelf_version('0_17_2')
         .replace_needed(
