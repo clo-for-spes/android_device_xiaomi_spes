@@ -50,3 +50,12 @@ Use actual platform API for BPF map creation in both loader implementations. Jav
 ## Kernel/userspace local-network event ABI
 
 Resolve native event-reader abort by adding actual ring-buffer map and copy-output support plus 4.19 local-network producer variants. Prefer the copy-output path over importing newer verifier pointer allocation tracking for reserve/submit. Keep real kernel version, feature checks, local-network map decisions and fatal load errors. Shared kernel, Connectivity and device opt-in changes are all required. Other ring-buffer maps remain kernel-gated; this is not a claim of full Android 17 BPF coverage. See RINGBUF_OUTPUT_PORT.md.
+
+## Ring-buffer retry uses the verified OTA boot partition
+
+The running phone banner is the retained pre-port December 17 #1 kernel; the
+actual ringbufport payload embeds December 18 #2. Keep the existing backport
+and provide the payload-verified boot.img directly to eliminate the proven
+kernel/userspace mismatch before changing map validation. Do not infer that the
+allocator failed on the new kernel from logs produced by the previous kernel.
+See RINGBUFPORT_PHONE_REVIEW.md for exact image/kernel hashes and limitations.

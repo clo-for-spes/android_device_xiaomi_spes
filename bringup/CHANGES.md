@@ -106,3 +106,13 @@ Backport ring-buffer map/mmap/poll and copy-output/query helpers from the refere
 ## Ring-buffer port phone result
 
 New phone logs prove NetBpfLoad fails creating local_net_note_op_ringbuf with EINVAL at 6.36 seconds, followed by an explicit bpfloader-failed reboot at 26.36 seconds. APEX/signing complete. The exact rejected map attribute is not recorded; no speculative runtime fix or rebuild from this review. See RINGBUFPORT_PHONE_REVIEW.md.
+
+## Correct ring-buffer phone test kernel mismatch
+
+Direct payload extraction and decompression prove the phone ran the December 17
+pre-port kernel #1 while the full ringbufport OTA carries December 18 kernel #2.
+This explains the unsupported map creation and means the allocator has not yet
+been phone-tested. Correct the previous review with exact payload/kernel hashes
+and deliver the verified OTA boot partition for direct current-slot flashing.
+No speculative source ABI patch or unnecessary rebuild. The complete OTA was
+already built with rbe_auto. See the resolved section of RINGBUFPORT_PHONE_REVIEW.md.
