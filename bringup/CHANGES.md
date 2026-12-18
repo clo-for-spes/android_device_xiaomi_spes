@@ -86,3 +86,7 @@ Persistent trace proves APEX and signing succeed. Rust bpfloader aborts on the c
 ## After BPF-fix short phone trace
 
 Fresh slot-A trace ends at 6.78 seconds during CAPEX decompression, before odsign and BPF. No recorded terminal crash/reset. Cannot assess the restored version gate yet. Retained fingerprint timestamp matches the incremental rebuilt target files, so it is not proof of a mismatched image. Document controlled next capture in AFTER_BPFFIX_REVIEW.md; no speculative runtime edits.
+
+## Critical healthd BPF filter compatibility
+
+Retry proves Rust test gate works. The vendor critical healthd filter then fails the 4.19 verifier on a loop and reboots after its 20-second failure delay. Force unrolling and move safe zero padding initialization outside the loop, preserving the full scan window and critical policy. Generated code has 3607 slots, no CFG cycles or JMP32; 24665 native semantic comparisons pass. Shared hardware/interfaces source fix required. See HEALTH_FILTER_BPF_REVIEW.md. Full OTA pending.
