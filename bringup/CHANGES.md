@@ -132,3 +132,5 @@ Loopback/mmap OTA build succeeded with rbe_auto at 16:17:44 UTC, 04:35 duration.
 ## Booted phone hardware and enforcing build
 
 Phone log confirms boot completion. Fix fingerprint HIDL-overlay/AIDL-service mismatch and missing default FPC module fallback, replace AIDL-only location app with the compatible historical dual-backend client, repair misaligned camera ELF metadata, and fix the Bluetooth test-app permission race. Correct battery labels and required readonly/property/HAL client access for Android 17 app domains. Switch eng and recovery to enforcing. Preserve intended policy boundaries for optional perf probes. Complete RBE build and device validation pending. See ENFORCING_HARDWARE_REVIEW.md.
+
+Enforcing build attempt 1 exposed policy visibility errors at the old vendor API boundary. Exported device system_ext roles for SDK-36 app domains and changed camera reads to the public camera-server attribute (5223dca). No neverallow bypass or base policy edit. RBE retry in progress.

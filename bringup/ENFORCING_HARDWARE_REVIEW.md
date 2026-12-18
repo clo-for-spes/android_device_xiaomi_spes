@@ -77,3 +77,16 @@ these changes until the new enforcing image is tested.
 
 Eng build overhead remains; the identified polling and crash storms explain
 major observed load, but this does not establish every source of UI jank.
+
+## Build fix: platform/vendor API visibility
+
+The first full build compiled fingerprint and the Bluetooth app but stopped
+on unknown priv_app_all and hal_camera_default types in policy scopes.
+The device vendor policy uses an older board API, which does not export the
+new app-domain attributes. Export device-specific public system_ext roles,
+bind the old and SDK-36 private app types in system_ext private policy, and
+consume only those roles in vendor HAL client/socket rules. Camera property
+rules use the public hal_camera_server attribute. Commit 5223dca.
+No platform base policy or frozen API snapshots were changed and no check
+was skipped. First attempt log spes-enforcing-hardware-attempt1.log; retry
+is using rbe_auto. Updated source trees are on spes-eng-enforcing branches.
