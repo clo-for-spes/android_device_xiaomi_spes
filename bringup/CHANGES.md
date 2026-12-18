@@ -78,3 +78,7 @@ APEX activation succeeds with 40 packages, classpath and art_boot complete, then
 ## Persistent eng diagnostics after inconclusive pstore
 
 Add an eng-only early-init recorder saving bounded logcat, kernel snapshots, properties and process wait states under /metadata/spes-boot-debug. Increase the eng kernel ring using log_buf_len=1M. Recovery can read this trace without decrypting userdata. Keep signing/encryption and normal init sequencing intact. Shell and init verifier pass; full RBE build pending. See BOOT_CAPTURE.md.
+
+## December 18 confirmed BPF reboot
+
+Persistent trace proves APEX and signing succeed. Rust bpfloader aborts on the critical ring-buffer test map and init explicitly reboots bpfloader-failed. Restore the original test program minimum kernel 5.10 with an object-level version gate in system/bpf, retaining critical failures on supported kernels. Three host Rust regression checks pass. Complete RBE rebuild pending. See DEC18_BPF_REBOOT.md.
