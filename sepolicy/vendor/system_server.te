@@ -1,3 +1,5 @@
 
 # PowerInsight reads the device battery current.
 allow system_server vendor_sysfs_battery_supply:file r_file_perms;
+# PowerInsight queries the Qualcomm Snapdragon service.
+hal_client_domain(system_server, vendor_hal_snapx_service_qti)

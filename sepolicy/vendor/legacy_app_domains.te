@@ -4,3 +4,8 @@ hal_client_domain(priv_app_all, vendor_hal_perf)
 allow platform_app_all vendor_dpmtcm_socket:sock_file write;
 allow platform_app_all vendor_dpmd:unix_stream_socket connectto;
 get_prop(platform_app_all, vendor_displayfeature_prop)
+hal_client_domain(platform_app_all, vendor_hal_perf)
+
+# Apps outside the supported perf-client roles probe this optional service.
+# Preserve that boundary while avoiding repeated probe audit noise.
+dontaudit appdomain vendor_hal_perf2_service:service_manager find;
