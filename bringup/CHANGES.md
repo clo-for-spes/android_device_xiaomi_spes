@@ -82,3 +82,7 @@ Add an eng-only early-init recorder saving bounded logcat, kernel snapshots, pro
 ## December 18 confirmed BPF reboot
 
 Persistent trace proves APEX and signing succeed. Rust bpfloader aborts on the critical ring-buffer test map and init explicitly reboots bpfloader-failed. Restore the original test program minimum kernel 5.10 with an object-level version gate in system/bpf, retaining critical failures on supported kernels. Three host Rust regression checks pass. Complete RBE rebuild pending. See DEC18_BPF_REBOOT.md.
+
+## After BPF-fix short phone trace
+
+Fresh slot-A trace ends at 6.78 seconds during CAPEX decompression, before odsign and BPF. No recorded terminal crash/reset. Cannot assess the restored version gate yet. Retained fingerprint timestamp matches the incremental rebuilt target files, so it is not proof of a mismatched image. Document controlled next capture in AFTER_BPFFIX_REVIEW.md; no speculative runtime edits.
