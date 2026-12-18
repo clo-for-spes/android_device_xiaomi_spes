@@ -34,3 +34,7 @@ Sehraan prebuilt at 9d52dcd6724740422eda15b5f25132ffa0d17f20 contains Linux sour
 * Published the port under Sehraan on penguin-spes-android17 branches. Port commits were reauthored as Sehraan Manzoor using the account-linked no-reply email. Original upstream authors are preserved. The successful OTA source trees are unchanged. See PUBLISHED_SOURCES.md and bringup/commit-map.json for the publication revisions.
 
 * Removed all port-specific RBE source changes at the user’s request. Reverted the build/make and build/soong wrapper commits, restored the base manifest’s build repositories by removing both local fork overrides, and deleted the untracked buildbuddyfix client directory from this checkout. The original successful build records describe the historical RBE run. The external user-provided ~/.rbe helper and its cache are unchanged. No build has been run after this removal.
+
+## Confirmed Rust BPF loader compatibility failure, December 18
+
+Restore the ring-buffer test object's original kernel 5.10 minimum in the Rust loader. Preserve critical=true and normal loader failure policy for supported kernels. Prefer this source-level version gate over a large ring-buffer/BPF helper kernel backport: the existing C program already declared this minimum, the 4.19 kernel rejects the unsupported map, and the test has no hardware functionality. Do not spoof kernel version or remove BPF checks. The shared system/bpf loader change is needed because device packaging cannot repair its lost object-version semantics.

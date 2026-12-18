@@ -22,4 +22,14 @@ This shared system/bpf fix is necessary because the debug test is required by bp
 
 ## Validation
 
-Three host Rust regression checks use extracted production descriptors, gate code and panic caller with mocked kernel versions/libbpf failures. They pass for skipping the test before libbpf on 4.19/5.4/5.9, retaining fatal failure on 5.10/6.1, and continuing to load unrelated objects on 4.19. The test's 5.10 minimum is cross-checked against the C source. These checks do not execute BPF on the phone. Full Android rebuild and next phone boot pending. The optional BPF and sensors errors are not claimed fixed. Existing persistent diagnostics remain available in the next build.
+Three host Rust regression checks use extracted production descriptors, gate code and panic caller with mocked kernel versions/libbpf failures. They pass for skipping the test before libbpf on 4.19/5.4/5.9, retaining fatal failure on 5.10/6.1, and continuing to load unrelated objects on 4.19. The test's 5.10 minimum is cross-checked against the C source. These checks do not execute BPF on the phone. Full Android rebuild succeeded as recorded below; next phone boot pending. The optional BPF and sensors errors are not claimed fixed. Existing persistent diagnostics remain available in the next build.
+
+## Complete OTA verification
+
+Full penguin_spes-cp2a-eng otapackage build succeeded using rbe_auto at 2026-12-18 05:23:39 UTC, exit 0, duration 04:53. RBE reports one remote execution, 199.85 MB downloaded and 199.60 MB uploaded. Rust compiler and Clippy completed successfully. Target-files SYSTEM/bin/bpfloader matches the newly compiled binary and contains the minimum-kernel skip diagnostic. ZIP integrity check passed.
+
+Artifact out/target/product/spes/PenguinOS-spes-Android17-eng-bpffix-20261218.zip, 1640666485 bytes. SHA256 `3bd5f797d8472d57c3b8c274c9bcc9aff5123c7bc8b312029d938aea9034168c`. Build log spes-bpffix-build.log. Shared fix system/bpf commit b72928b, branch spes-bpf-kernel-gates. All fixes committed locally; no upstream push. No on-device boot success is claimed yet.
+
+The separate supplied pmsg file decoded into 6247 complete records without skipped bytes and independently confirms the BPF loader SIGABRT.
+
+Verified matching-size Gofile upload https://gofile.io/d/HigyZzMF
