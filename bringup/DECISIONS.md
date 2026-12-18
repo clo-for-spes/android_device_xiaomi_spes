@@ -67,3 +67,19 @@ Kernel #2 now passes NetBpfLoad on the phone. Its next reset is proven to be net
 ## Gate unsupported loopback telemetry and adapt mapped allocations to 4.19
 
 The program path explicitly remains 25Q2 without SK_STORAGE. Gate the optional 25Q4 loopback telemetry collector on that same capability rather than create an unused map or claim newer cross-profile enforcement is implemented. Local-network permission/event support remains enabled. Adapt the LG ring allocator to the actual spes memory manager: PageKmemcg shares _mapcount here but not in the reference tree. Use GFP_KERNEL for user-mapped pages, retaining BPF memlock accounting. See NETDGATE_ANIMATION_REVIEW.md.
+
+## Booted-phone hardware fixes and enforcing engineering build
+
+Prefer the actual declared AIDL fingerprint service over inherited HIDL
+configuration, and support the device's stock default FPC module. Retain the
+working HIDL GNSS HAL and package a historical dual-backend Qualcomm client;
+a full AIDL GNSS migration would expand unverified firmware/HAL changes.
+Remove its obsolete unused izat.xt.srv requirement without altering DEX code.
+Repair the camera plugin's malformed ELF mapping instead of disabling CFI.
+Restore intended legacy app/HAL access across the Android 17 vendor-policy API
+boundary with device public roles and platform-private concrete bindings.
+Keep unsupported optional performance probes denied. Android global SELinux
+is configured enforcing; upstream engineering debug domain exceptions remain.
+Bluetooth's observed crash requires a shared test-app source fix for permission
+sequencing. No Bluetooth system-service crash was recorded. These decisions
+address the supplied evidence; physical hardware tests remain required.

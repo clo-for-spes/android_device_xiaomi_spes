@@ -90,3 +90,44 @@ rules use the public hal_camera_server attribute. Commit 5223dca.
 No platform base policy or frozen API snapshots were changed and no check
 was skipped. First attempt log spes-enforcing-hardware-attempt1.log; retry
 is using rbe_auto. Updated source trees are on spes-eng-enforcing branches.
+
+## Completed policy correction and final location metadata check
+
+Exported device roles are attributes, so hal_client_domain cannot use them as
+its concrete type argument. Move Qualcomm client membership assignments to
+system_ext private policy using the actual priv_app, priv_app_36, platform_app
+and platform_app_36 types; use the exported roles only in vendor allow rules.
+Commit de71edb. Third full build passed neverallow/APEX policy/VINTF checks and
+completed at 18:16:06 UTC, 14:52 duration, with rbe_auto enabled (199.85 MB down,
+1 cache hit). The fresh merged policy confirms SDK-36 privileged/platform apps
+are members of vendor_hal_perf_client.
+
+Before publication, APK dependency review found an obsolete required
+izat.xt.srv shared-library declaration in the historical location APK. That
+library is not published in this platform. DEX analysis found zero external
+Qualcomm/QTI class references: its corresponding server code is embedded.
+Remove only that obsolete binary-manifest element, preserving all DEX bytes
+and the other manifest entries, then re-sign through the normal app import.
+The two remaining required libraries, com.android.location.provider and
+services.core, are published and their JAR files exist in the product.
+No placeholder library or missing-dependency flag is used. Vendor commit
+2d962af, reproducible manifest transformer in device commit 12ca9de.
+A final incremental full OTA rebuild is in progress.
+
+## Image-level checks before delivery
+
+The actual vendor filesystem image was opened read-only with debugfs and its
+camera plugin extracted. It matches the repaired source byte for byte, SHA256
+fde856ab1e986e97753b749a783e1855e953b1c7b503efac8579a1ff5173eb03.
+The packaged BengalFrameworksOverlay APK has config_biometric_sensors array
+size 0. The installed AIDL executable contains the new default-FPC fallback.
+The signed location APK retains both real required libraries and no longer
+requires izat.xt.srv. Its package/version and DEX code remain unchanged.
+The generated vendor-boot command line has no androidboot.selinux=permissive.
+
+The engineering policy retains upstream debug exceptions: su, qti-testscripts,
+vendor_pdt_app, vendor-qti-testscripts, aoncameraservice_app,
+vendor_hal_debugutils_default, vendor_cta_app and vendor_logkit_app. No camera,
+fingerprint, system_server or netd domain is in the permissive list. This is
+an eng diagnostic build with Android global enforcing mode configured, not a
+production security certification. No new permissive domain was added.
