@@ -102,3 +102,7 @@ Phone test gets past NetworkStatsService but system_server now aborts in LocalNe
 ## Local-network event transport and enforcement port
 
 Backport ring-buffer map/mmap/poll and copy-output/query helpers from the referenced LG kernel to spes 4.19 with memory accounting, restricted mappings and map/helper verifier checks. Add explicit opt-in 4.19 networking variants retaining local-network permission lookup and UID event output without SK_STORAGE or reserve helpers. Device advertises ro.bpf.ringbuf_output=true. Final standalone kernel and host behavior/ABI/BPF structure checks pass. Full OTA pending. See RINGBUF_OUTPUT_PORT.md.
+
+## Ring-buffer port phone result
+
+New phone logs prove NetBpfLoad fails creating local_net_note_op_ringbuf with EINVAL at 6.36 seconds, followed by an explicit bpfloader-failed reboot at 26.36 seconds. APEX/signing complete. The exact rejected map attribute is not recorded; no speculative runtime fix or rebuild from this review. See RINGBUFPORT_PHONE_REVIEW.md.
