@@ -128,6 +128,44 @@ The generated vendor-boot command line has no androidboot.selinux=permissive.
 The engineering policy retains upstream debug exceptions: su, qti-testscripts,
 vendor_pdt_app, vendor-qti-testscripts, aoncameraservice_app,
 vendor_hal_debugutils_default, vendor_cta_app and vendor_logkit_app. No camera,
-fingerprint, system_server or netd domain is in the permissive list. This is
-an eng diagnostic build with Android global enforcing mode configured, not a
-production security certification. No new permissive domain was added.
+fingerprint, system_server or netd domain is in the permissive list. Android global enforcing mode is configured with these upstream engineering
+debug exceptions retained. No new permissive domain was added.
+
+## Final successful build and public delivery
+
+Final build exit 0 at 2026-12-18 18:31:33 UTC, 09:13 duration, through
+build-spes-eng.sh using rbe_auto and penguin_spes-cp2a-eng otapackage.
+RBE reports 203.54 MB down, 3.69 MB up, 1 cache hit and 1 remote execution.
+Final build log: spes-eng-enforcing-build.log. Previous successful policy/
+image validation log: spes-enforcing-hardware-policy-success.log.
+
+Full OTA PenguinOS-spes-Android17-eng-enforcing-hwfix-20261218.zip:
+1641463262 bytes, SHA256
+7d9f5b4d2c4a3b8f0c80f366b0ca76f764da6b9d8b5c8da1470eeb273c4db399.
+ZIP integrity passes. Its boot and vendor_boot partitions were extracted and
+verified against operation and manifest hashes, then compared to target files.
+Boot SHA256 cdd329509c72db8675c1d3af90934f64ca5cc25a8ee0040b69268ff429a26f46.
+Vendor-boot SHA256 44703d3b8d930059d2bbc7a742df17d35cba9e66ad9b7ddb7d73260a22634a88.
+Actual payload vendor-boot command line has no permissive override. The
+payload kernel matches product output and remains #3, Dec 18 16:13:40.
+
+Matching image ZIP PenguinOS-spes-eng-enforcing-images-20261218.zip:
+40931155 bytes, SHA256
+70922e7c86decfd1acc710d730f92da7bb8bc3aafc7bec15635de84a493477a7.
+Archive CRC and exact entries verified: boot.img (134217728 bytes),
+vendor_boot.img (100663296 bytes), SHA256SUMS.txt and FLASH.txt.
+
+Both artifacts and checksum sidecars uploaded using rclone to
+ gdrive:miku_servers/PenguinOS-spes
+Remote MD5 values match local ZIPs. rclone link enabled public access;
+unauthenticated Drive requests return the correct filenames.
+OTA https://drive.google.com/file/d/1uKT5lfoJN6cculMvXJ_shRbRybTYbOU5/view
+Images https://drive.google.com/file/d/1HWMVDiEIjmVXQUrEZq6rTi1Jkpn9gTkS/view
+
+Install the complete OTA, then extract the small image ZIP and flash both
+boot.img and vendor_boot.img to the current slot from bootloader fastboot.
+The device uses recovery-as-boot; no separate recovery image is required.
+After Android starts, verify getenforce returns Enforcing and boot completion
+returns 1. Keep userdata intact. Test fingerprint enrollment/unlock, both
+cameras, Bluetooth pairing/audio and location on the phone. Build/packaging
+checks are complete; runtime hardware results for this image remain pending.
