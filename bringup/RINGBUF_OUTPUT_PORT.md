@@ -23,4 +23,18 @@ This is a targeted local-network path, not a complete implementation of every An
 - New generated BPF ingress/egress sections are 703/714 instruction slots, below 4096, with acyclic reachable CFG and no JMP32. Calls are IDs 1,2,46,47,68,125,130; none use socket storage or reserve/submit/discard.
 - git diff --check passes for all three changed repositories.
 
-Full OTA compilation, packaged-binary verification and on-device mmap/poll/verifier/permission testing remain pending. Persistent boot diagnostics remain enabled for that phone test.
+Full OTA compilation and packaged-binary checks succeeded as recorded below; on-device mmap/poll/verifier/permission testing remains pending. Persistent boot diagnostics remain enabled for that phone test.
+
+## Complete OTA result
+
+Build exit 0 at 2026-12-18 09:43:18 UTC, duration 11:45, using rbe_auto and penguin_spes-cp2a-eng otapackage. RBE reports 413.34 MB downloaded, 422.06 MB uploaded, one cache hit and 150 remote executions. Updated Tethering APEX packaging checks passed. ZIP integrity passed. No ALLOW_MISSING_DEPENDENCIES used.
+
+Artifact out/target/product/spes/PenguinOS-spes-Android17-eng-ringbufport-20261218.zip, 1640665081 bytes. SHA256 `ab1f4aef44bb3fbdf32984d257ffbbeb7b805935afe2bc3e2599586baac4091c`. Build log spes-ringbufport-build.log.
+
+Unpacked actual boot.img kernel matches the integrated source-build Image.gz exactly, SHA256 4deb1e49c479b1efdb5d40c1951efcd8944ea14ed1f91c22ce7d36e851680d96. Integrated System.map contains ringbuf_map_ops, bpf_ringbuf_output and bpf_ringbuf_query plus their prototypes. Both kernel modules were refreshed. Packaged system property ro.bpf.ringbuf_output=true is present, and target-file Tethering APEX matches installed output. Actual OTA BPF sections, independently from standalone objects, are 703/714 slots, acyclic, no JMP32, helpers 1/2/46/47/68/125/130 only.
+
+Additional host test of actual ring-specific mmap callback verifies consumer-only writable mapping and removal of VM_MAYWRITE from read-only producer/data mappings. This does not substitute for on-device mmap/poll. Validation harness sources archived at spes-ringbuf-validation-sources.tar.gz.
+
+Local source commits kernel c85d62f54, Connectivity e36dfd3786, device d7fe954. No upstream push. Diagnostic eng remains permissive as requested. No device boot success, complete Android 17 policy coverage or hardware stability is claimed yet.
+
+Verified matching-checksum Filebin upload https://filebin.net/zsloww733xfb17gg/PenguinOS-spes-Android17-eng-ringbufport-20261218.zip
