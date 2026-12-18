@@ -46,3 +46,7 @@ Keep the critical power-supply filter and restore its intended unrolled scan. Mo
 ## Networking map schema after animation crash
 
 Use actual platform API for BPF map creation in both loader implementations. Java NetworkStatsService follows actual SDK and requires the newer ordinary configuration maps. Retain the legacy opt-in API for compatible program variants, plus existing map kernel bounds and unsupported-map checks. Do not suppress Java initialization exceptions or create placeholder empty maps after the loader. Full Android 17 local-network enforcement is not established on the legacy program path and must be evaluated independently from successful boot.
+
+## Kernel/userspace local-network event ABI
+
+Resolve native event-reader abort by adding actual ring-buffer map and copy-output support plus 4.19 local-network producer variants. Prefer the copy-output path over importing newer verifier pointer allocation tracking for reserve/submit. Keep real kernel version, feature checks, local-network map decisions and fatal load errors. Shared kernel, Connectivity and device opt-in changes are all required. Other ring-buffer maps remain kernel-gated; this is not a claim of full Android 17 BPF coverage. See RINGBUF_OUTPUT_PORT.md.

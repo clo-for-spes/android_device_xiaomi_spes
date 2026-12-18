@@ -98,3 +98,7 @@ Health BPF fix passes and bpf.progs_loaded=1. NetworkStatsService initialization
 ## Native local-network ring-buffer crash after map fix
 
 Phone test gets past NetworkStatsService but system_server now aborts in LocalNetEventHandler::GetRingbuf opening the kernel-gated local_net_note_op_ringbuf. Local-network permission flag is enabled in cp2a. Current legacy program path is incomplete; do not suppress the listener or claim successful boot. No new speculative build. See NETMAPSFIX_RINGBUF_REVIEW.md.
+
+## Local-network event transport and enforcement port
+
+Backport ring-buffer map/mmap/poll and copy-output/query helpers from the referenced LG kernel to spes 4.19 with memory accounting, restricted mappings and map/helper verifier checks. Add explicit opt-in 4.19 networking variants retaining local-network permission lookup and UID event output without SK_STORAGE or reserve helpers. Device advertises ro.bpf.ringbuf_output=true. Final standalone kernel and host behavior/ABI/BPF structure checks pass. Full OTA pending. See RINGBUF_OUTPUT_PORT.md.
