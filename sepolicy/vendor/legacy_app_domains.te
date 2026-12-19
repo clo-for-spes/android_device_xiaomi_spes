@@ -9,3 +9,6 @@ binder_call(spes_legacy_platform_app, vendor_hal_perf_default)
 # Apps outside the supported perf-client roles probe this optional service.
 # Preserve that boundary while avoiding repeated probe audit noise.
 dontaudit appdomain vendor_hal_perf2_service:service_manager find;
+
+# SystemUI FPS overlay reads the panel counter.
+allow spes_legacy_platform_app vendor_sysfs_graphics:file r_file_perms;

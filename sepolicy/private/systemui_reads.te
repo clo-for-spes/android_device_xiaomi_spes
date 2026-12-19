@@ -1,0 +1,2 @@
+# SystemUI Bluetooth controls inspect the LE audio allow-list settings.
+get_prop(platform_app, bluetooth_lea_prop)
