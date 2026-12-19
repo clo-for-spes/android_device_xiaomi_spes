@@ -1,3 +1,6 @@
 # Stable device roles bridging new platform app domains to legacy vendor policy.
 attribute spes_legacy_priv_app;
 attribute spes_legacy_platform_app;
+
+# Android 17 codec-list domain is platform private, exported only by role.
+attribute spes_codec_list_reader;

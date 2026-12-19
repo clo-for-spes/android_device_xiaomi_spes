@@ -61,3 +61,8 @@ Boot/data/camera hardware functions must be tested on the actual phone.
 
 Build the full GApps user OTA through rbe_auto and record policy/build errors
 and final checks below. Previous known build remains on Drive.
+
+Source review caught that mediacodeclist_generator is Android platform-private.
+Export only a device codec-reader attribute in system_ext public policy and
+bind the concrete domain privately; vendor rules use the role attribute.
+This preserves the existing old-vendor/platform policy boundary.
