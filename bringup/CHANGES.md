@@ -152,3 +152,7 @@ Enable the PenguinOS-provided GMS product inheritance and register penguin_spes-
 GMS/Pixel dependency sync succeeded (0f51a54/b901073). First full GApps pass failed because stock lunch omitted AOSPA_BUILD after its barista failure, skipping kernel architecture/toolchain defaults and cascading into display header failures. User-aware local lunch wrapper 0e8bb54 corrects selection; incremental full RBE retry started 10:45 UTC. See GAPPS_USER_BUILD.md.
 
 Corrected pass reached target-files image generation. Moved five obsolete root firmware symlinks produced by the original misconfigured graph out of generated output; restored board configuration already disables them. No firmware or source policy removed. Full RBE packaging retry follows.
+
+GApps user full OTA succeeded via rbe_auto at 11:30:24 UTC, 33:52 final retry. ZIP integrity, actual-image user properties, zero permissive policy domains, GApps presence, maintainer RRO, partition limits, camera/zygote libraries and extracted payload boot/vendor_boot hashes verified. See GAPPS_USER_BUILD.md for artifact hashes and verification limits. Drive upload in progress; previous userdebug fallback retained on Drive.
+
+GApps OTA and matching-image ZIP uploaded to Drive with SHA256 sidecars. Remote MD5 values match both local ZIPs; public links return HTTP 200 anonymously and expected filenames. Final downloads and checksums recorded in GAPPS_USER_BUILD.md. Prior userdebug fallback retained. All source commits remain local.
