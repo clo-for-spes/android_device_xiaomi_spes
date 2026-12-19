@@ -10,8 +10,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 # Inherit from spes device configuration
 $(call inherit-product, device/xiaomi/spes/device.mk)
 
-# Use PenguinOS vanilla apps.
-TARGET_DISABLES_GMS := true
+# Use PenguinOS bundled Google apps.
+TARGET_DISABLES_GMS := false
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
 # Device identifier
