@@ -72,3 +72,10 @@ not vendor-visible. Move that single mediaserver property rule into device
 system_ext private policy; keep vendor_display_prop and the exported codec
 reader in vendor policy. Other compilation continues under -k40 before
 incremental full RBE retry. No duplicate property declaration added.
+
+Neverallow checks correctly reject vendor_init creating a directory with the
+legacy core-data fingerprint label. The /data/vendor/silead path was wrongly
+labeled vendor_fingerprint_data_file; change it to fingerprint_vendor_data_file
+like adjacent /data/vendor/fpc and goodix, with 0770 system/system mode.
+Remove the attempted init allow instead of bypassing neverallows. Persist
+and legacy core-data paths keep their existing labels.

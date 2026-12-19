@@ -1,2 +1,0 @@
-# Device init prepares the Silead vendor fingerprint data directory.
-allow vendor_init vendor_fingerprint_data_file:dir create_dir_perms;
