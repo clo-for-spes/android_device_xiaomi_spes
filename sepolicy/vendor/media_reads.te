@@ -1,4 +1,3 @@
 # Legacy media extensions read the published display/GPP/video configuration.
 get_prop(mediaserver, vendor_display_prop)
-get_prop(mediaserver, vendor_sys_gpp_prop)
 get_prop(spes_codec_list_reader, vendor_sys_video_prop)

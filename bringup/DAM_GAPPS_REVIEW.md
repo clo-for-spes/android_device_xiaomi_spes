@@ -66,3 +66,9 @@ Source review caught that mediacodeclist_generator is Android platform-private.
 Export only a device codec-reader attribute in system_ext public policy and
 bind the concrete domain privately; vendor rules use the role attribute.
 This preserves the existing old-vendor/platform policy boundary.
+
+First Ninja pass found vendor_sys_gpp_prop is Qualcomm system_ext-private,
+not vendor-visible. Move that single mediaserver property rule into device
+system_ext private policy; keep vendor_display_prop and the exported codec
+reader in vendor policy. Other compilation continues under -k40 before
+incremental full RBE retry. No duplicate property declaration added.
