@@ -156,3 +156,7 @@ Corrected pass reached target-files image generation. Moved five obsolete root f
 GApps user full OTA succeeded via rbe_auto at 11:30:24 UTC, 33:52 final retry. ZIP integrity, actual-image user properties, zero permissive policy domains, GApps presence, maintainer RRO, partition limits, camera/zygote libraries and extracted payload boot/vendor_boot hashes verified. See GAPPS_USER_BUILD.md for artifact hashes and verification limits. Drive upload in progress; previous userdebug fallback retained on Drive.
 
 GApps OTA and matching-image ZIP uploaded to Drive with SHA256 sidecars. Remote MD5 values match both local ZIPs; public links return HTTP 200 anonymously and expected filenames. Final downloads and checksums recorded in GAPPS_USER_BUILD.md. Prior userdebug fallback retained. All source commits remain local.
+
+## GApps QS lag and recording review
+
+Review dam-booted_log.txt and dam-postboot-logcat.txt. Restore stopped statsd, GPU backpressure and disable sensor QMI debug (common 125206b). Retain blur with a smaller device radius, gate unreliable screenrecord HEVC to AVC through a default-true shared SystemUI resource, fix selected-codec sizing, filter release hot-path verbose logs and add narrow functional SELinux accesses. See DAM_GAPPS_REVIEW.md for evidence, unsupported probes and unresolved device-test requirements. Full RBE user OTA validation pending.
