@@ -17,8 +17,9 @@ Keep background blur enabled. Device RRO caps shade/content/window blur at
 visual/frametime testing, not a measured claim that all jank is resolved.
 User product log filters retain warnings/errors for the hot recents/window
 shell and LOWI tags; AdbDebuggingManager retains info and above. Do not raise
-global log minimum or hide errors. Sensor persistent properties set earlier
-may survive OTA and need runtime verification.
+global log minimum or hide errors. An init load_persist_props_action also clears the old SSC QMI debug
+value after persistent properties load, so existing userdata gets the fix.
+Qualcomm already allows vendor_init to set vendor_sensors_prop.
 
 Recording began at 17:51:30 with OMX.qcom.video.encoder.hevc, then wrote 4788
 frames into a 141792688-byte MP4. Thumbnail creation fails at 17:53:26 and
