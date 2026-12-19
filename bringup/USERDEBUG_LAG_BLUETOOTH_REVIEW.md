@@ -67,3 +67,74 @@ Full userdebug build and fresh hardware test are pending. Do not claim lag
 or Bluetooth resolved solely from compilation.
 
 Validation harness retained in bringup/validation/native_zygote_capability_bounds.rs. libcap initialization was checked in external/libcap/libcap/cap_alloc.c: constructor probes PR_CAPBSET_READ boundaries before cap_max_bits() is used. Bluetooth has nine TIMEOUT_BIND messages; the observed SystemUI LE-audio property access denial is addressed independently, without claiming it causes radio startup failure.
+
+## Complete userdebug build and image verification
+
+Build exit 0 at 2026-12-19 06:47:09 UTC, duration 43:18, using rbe_auto
+and penguin_spes-cp2a-userdebug otapackage. RBE reports 39.29 GB down,
+28.98 GB up, 54606 remote executions and 30 local fallbacks.
+Build log: spes-userdebug-zygote-btfix-build.log.
+Build entrypoint is committed at bringup/build-userdebug.sh (78bc18d).
+No ALLOW_MISSING_DEPENDENCIES, policy-check bypass or permissive override.
+The variant switch caused a normal build-output installclean; no phone data
+was modified by that host operation.
+
+Neverallow and full build checks pass. Actual product build.prop reports
+ro.build.type=userdebug, ro.secure=1, ro.debuggable=1. The userdebug product
+omits the eng-only boot recorder. The actual payload vendor_boot command line
+has no permissive override, printk.devkmsg=on or log_buf_len=1M.
+The platform's existing su and Qualcomm diagnostic permissive domains remain;
+normal framework, Bluetooth and fingerprint/camera domains are not permissive.
+
+The actual system filesystem image was opened read-only and both zygote_next
+and its libzygote.dylib.so extracted. They match the newly compiled product
+outputs. The library defines child_process::re_initialize and imports the
+runtime cap_max_bits function. SHA256 of the image library:
+195b34811219224056f6ea20ec86b894446ee91547c0b194a0a767b29cbbbf5e.
+Image executable SHA256:
+24d84a355d6af10931e97f602ff1c73edf6f8fb8402431b66ef4ae755b171375.
+
+OTA: PenguinOS-spes-Android17-userdebug-zygote-btfix-20261219.zip,
+1593974462 bytes, SHA256
+53b0fb7348ff454760456464143f498d6d9471cbef5a72e7d7ad1f669a259313.
+ZIP integrity passes. Both boot partitions were extracted from the actual
+signed OTA payload and verified against operation hashes and manifest hashes.
+boot.img (134217728 bytes) SHA256
+56f9ef625a01135c37b75c13a3cdea76049b416610cb94ef46e68416dd69f9f2.
+vendor_boot.img (100663296 bytes) SHA256
+afd5fa7f238ae12d8c3eadbd4e10e4a1d7cf1b96129ddaf6cfede42ff5621488.
+Both match the final target-files images.
+
+Matching image ZIP: PenguinOS-spes-userdebug-images-20261219.zip,
+41470819 bytes, SHA256
+9122e5fc469bee801f758ffe5dd8c994e9a40b34580892a13062917ece6aea51.
+Archive CRC and exact entries verified: boot.img, vendor_boot.img,
+SHA256SUMS.txt and FLASH.txt. Install the full OTA, then explicitly flash both
+matching images from bootloader fastboot to avoid retaining the previous
+variant's boot or vendor boot. Keep userdata intact. On-phone verification
+must check userdebug/Enforcing/boot completion and test Chrome native sandbox
+startup, app switching and Bluetooth enabling/pairing/audio. Runtime results
+remain pending; compilation cannot establish that every lag/BT issue is fixed.
+
+## Verified public delivery
+
+Uploaded using rclone to gdrive:miku_servers/PenguinOS-spes. Both remote MD5
+checksums match the local ZIPs. SHA256 sidecars accompany both downloads.
+rclone link enabled public access and unauthenticated requests verified each
+Drive page returns the exact intended filename.
+OTA: https://drive.google.com/file/d/1mhbPv81l-LUMshue1SyA5XxZfkEKDKsy/view
+Images: https://drive.google.com/file/d/1nVcIt2lcN5VFpityv_eR9trwpmdQwsKx/view
+
+After full OTA installation, extract the matching small ZIP and run:
+
+    fastboot getvar current-slot
+    fastboot flash boot boot.img
+    fastboot flash vendor_boot vendor_boot.img
+    fastboot reboot
+
+Then verify ro.build.type=userdebug, getenforce=Enforcing and
+sys.boot_completed=1. Test Chrome rendering/app switching before retesting
+Bluetooth service enabling, pairing and audio. No data wipe is requested.
+If problems remain, collect adb bugreport plus full logcat, dmesg, properties
+and process state from this image; fresh runtime evidence is needed to
+identify any remaining controller or UI scheduling issue.

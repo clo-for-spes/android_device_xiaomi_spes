@@ -83,3 +83,7 @@ is configured enforcing; upstream engineering debug domain exceptions remain.
 Bluetooth's observed crash requires a shared test-app source fix for permission
 sequencing. No Bluetooth system-service crash was recorded. These decisions
 address the supplied evidence; physical hardware tests remain required.
+
+## December 19 userdebug and native process-start blockage
+
+New logs identify native app-zygote aborts, 112137 connection retries and Bluetooth app binding timeouts. Correct the native capability-drop loop using libcap runtime kernel capability count; supported drops still enforce original failures. Build optimized userdebug while preserving the existing enforcing hardware fixes. Add only observed SystemUI property/status and USB-directory reads. No unverified controller blob swaps, global zygote-disable flags, thermal bypass or bandwidth-unit remapping. The missing panic tombstone and absent successful Bluetooth process startup mean fresh phone testing must confirm causality and remaining radio behavior.
