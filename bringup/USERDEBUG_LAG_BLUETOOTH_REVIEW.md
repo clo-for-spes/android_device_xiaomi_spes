@@ -65,3 +65,5 @@ live CPU/thread tracing after process startup is corrected.
 
 Full userdebug build and fresh hardware test are pending. Do not claim lag
 or Bluetooth resolved solely from compilation.
+
+Validation harness retained in bringup/validation/native_zygote_capability_bounds.rs. libcap initialization was checked in external/libcap/libcap/cap_alloc.c: constructor probes PR_CAPBSET_READ boundaries before cap_max_bits() is used. Bluetooth has nine TIMEOUT_BIND messages; the observed SystemUI LE-audio property access denial is addressed independently, without claiming it causes radio startup failure.
