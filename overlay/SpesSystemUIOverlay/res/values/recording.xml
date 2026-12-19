@@ -2,4 +2,7 @@
 <resources>
     <!-- Legacy OMX HEVC recordings fail local thumbnail/playback in phone logs. -->
     <bool name="config_screenRecorderSupportsHevc">false</bool>
+    <!-- Vendor codec advertises the 1080p30 performance point. -->
+    <integer name="config_screenRecorderMaxFramerate">30</integer>
+    <string name="config_screenRecorderAVCProfileLevel" translatable="false">4.1</string>
 </resources>

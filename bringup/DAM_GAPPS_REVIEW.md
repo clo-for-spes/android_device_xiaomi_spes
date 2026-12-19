@@ -27,7 +27,9 @@ recording output. This device now opts out of HEVC in SystemUI and uses AVC;
 other apps retain HEVC codecs. Add default-true SystemUI resource and
 false device RRO. Gate both preference UI and recorder entrypoints, including
 existing saved HEVC prefs. Correct the recorder sizing query to use the
-selected MIME, previously always AVC. AVC output needs phone verification.
+selected MIME, previously always AVC. Cap recording at 30 fps and AVC level 4.1, matching the published
+1080p30 codec performance point rather than the default level 4.2.
+AVC output needs phone verification.
 These recorder hooks require frameworks/base changes because the recorder is
 shared framework SystemUI source; device resources alone had no HEVC gate.
 
