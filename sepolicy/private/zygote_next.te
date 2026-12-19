@@ -1,0 +1,2 @@
+# Native zygote reopens its own preloaded seapp-context memfds on this kernel.
+allow zygote_next zygote_next_tmpfs:file open;

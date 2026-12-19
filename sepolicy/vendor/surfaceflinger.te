@@ -1,0 +1,2 @@
+# Adreno firmware/config lookup traverses this vendor directory.
+allow surfaceflinger vendor_firmware_file:dir search;

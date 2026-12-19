@@ -1,2 +1,5 @@
 # SystemUI Bluetooth controls inspect the LE audio allow-list settings.
 get_prop(platform_app, bluetooth_lea_prop)
+
+# SystemUI USB tile checks the public UVC capability.
+get_prop(platform_app, usb_uvc_enabled_prop)

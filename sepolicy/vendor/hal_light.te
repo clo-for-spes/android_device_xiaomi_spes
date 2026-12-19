@@ -1,0 +1,2 @@
+# panel0-backlight is a sysfs symlink consumed by the light HAL.
+allow hal_light_default vendor_sysfs_graphics:lnk_file read;

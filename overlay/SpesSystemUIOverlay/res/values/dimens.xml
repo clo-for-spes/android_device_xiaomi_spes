@@ -55,4 +55,8 @@
     <dimen name="config_rounded_mask_size_top">156px</dimen>
     <dimen name="config_rounded_mask_size_bottom">156px</dimen>
     
+    <!-- Retain shade blur with a smaller sample radius on Adreno 610. -->
+    <dimen name="max_window_blur_radius">60px</dimen>
+    <dimen name="max_shade_window_blur_radius">60px</dimen>
+    <dimen name="max_shade_content_blur_radius">60px</dimen>
 </resources>

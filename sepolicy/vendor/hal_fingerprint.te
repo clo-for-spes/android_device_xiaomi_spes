@@ -1,0 +1,2 @@
+# The fingerprint HAL checks the RTC directory while initializing.
+allow hal_fingerprint_default sysfs_rtc:dir search;

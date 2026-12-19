@@ -30,3 +30,13 @@ PRODUCT_SYSTEM_PROPERTIES += ro.bpf.legacy_kernel=true
 
 # Matches the device kernel copy-output ring-buffer backport.
 PRODUCT_SYSTEM_PROPERTIES += ro.bpf.ringbuf_output=true
+
+# Keep warnings/errors, without hot-path verbose logs in release builds.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_SYSTEM_PROPERTIES += \
+    log.tag.RecentTasksController=W \
+    log.tag.WindowManagerShell=W \
+    log.tag.WindowManager=W \
+    log.tag.AdbDebuggingManager=I \
+    log.tag.LOWI-9.0.1.89.z=W
+endif

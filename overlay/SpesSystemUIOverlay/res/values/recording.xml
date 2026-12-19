@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Legacy OMX HEVC recordings fail local thumbnail/playback in phone logs. -->
+    <bool name="config_screenRecorderSupportsHevc">false</bool>
+</resources>
