@@ -6,11 +6,13 @@ if [[ -n $BASH_VERSION && -f .repo/local_manifests/spes.xml ]] &&
     [[ $(declare -f lunch) == *barista.py* ]]; then
     eval "$(declare -f lunch | sed '1s/^lunch /_spes_original_lunch /')"
     function lunch() {
-        if [[ $# == 1 && ( $1 == penguin_spes-cp2a-userdebug || $1 == penguin_spes-cp2a-eng ) ]] ||
-           [[ $# == 3 && $1 == penguin_spes && $2 == cp2a && ( $3 == userdebug || $3 == eng ) ]]; then
-            local spes_variant=userdebug
-            if [[ $1 == penguin_spes-cp2a-eng || ${3:-} == eng ]]; then
-                spes_variant=eng
+        if [[ $# == 1 && ( $1 == penguin_spes-cp2a-user || $1 == penguin_spes-cp2a-userdebug || $1 == penguin_spes-cp2a-eng ) ]] ||
+           [[ $# == 3 && $1 == penguin_spes && $2 == cp2a && ( $3 == user || $3 == userdebug || $3 == eng ) ]]; then
+            local spes_variant
+            if [[ $# == 1 ]]; then
+                spes_variant=${1##*-}
+            else
+                spes_variant=$3
             fi
             export AOSPA_BUILD=spes
             _lunch_meat penguin_spes cp2a "$spes_variant" || return $?
