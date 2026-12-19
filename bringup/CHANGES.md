@@ -160,3 +160,7 @@ GApps OTA and matching-image ZIP uploaded to Drive with SHA256 sidecars. Remote 
 ## GApps QS lag and recording review
 
 Review dam-booted_log.txt and dam-postboot-logcat.txt. Restore stopped statsd, GPU backpressure and disable sensor QMI debug (common 125206b). Retain blur with a smaller device radius, gate unreliable screenrecord HEVC to AVC through a default-true shared SystemUI resource, fix selected-codec sizing, filter release hot-path verbose logs and add narrow functional SELinux accesses. See DAM_GAPPS_REVIEW.md for evidence, unsupported probes and unresolved device-test requirements. Full RBE user OTA validation pending.
+
+GApps postboot-fix full OTA completed through rbe_auto at 15:29:56 UTC, 11:07 final retry. Fixed policy boundary and Silead label errors without bypasses. Final actual-image checks pass for zero permissive domains, user properties, statsd/sensor init, recorder/blur RRO, partition fit and extracted payload boot hashes. ZIP integrity passes. Runtime QS/AVC results require phone retest; see DAM_GAPPS_REVIEW.md for exact artifacts and remaining observations.
+
+Postboot-fix OTA and matching boot-image ZIP uploaded to Drive with checksum sidecars. Both remote MD5 checks and anonymous public-link checks pass. Previous GApps/userdebug fallbacks retained. Downloads and SHA256 values recorded in DAM_GAPPS_REVIEW.md.
