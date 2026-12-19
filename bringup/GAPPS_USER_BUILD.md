@@ -51,3 +51,12 @@ explicit local manifest, as it already did for userdebug/eng. The generated
 duplicate baristablend manifest was moved aside. Retry started December 19
 10:45 UTC using the unchanged full rbe_auto entrypoint. No generic GCC
 installation or copied headers is used to hide the configuration error.
+
+The corrected pass compiled successfully and reached image generation, then
+e2fsdroid rejected /bt_firmware, an obsolete root symlink created by the
+first misconfigured graph. AndroidBoardCommon.mk only creates these links
+when TARGET_MOUNT_POINTS_SYMLINKS is not false; the restored PenguinOS board
+configuration explicitly defaults it to false. Moved five stale output
+links (bt_firmware, dcp_firmware, dsp, firmware, soccp_firmware) to
+/tmp/spes-gapps-stale-root-links. Vendor mount points and source labels stay
+intact. Retry full otapackage through rbe_auto; no policy workaround added.

@@ -150,3 +150,5 @@ Userdebug OTA built successfully via rbe_auto at 06:47:09 UTC, 43:18 duration, 5
 Enable the PenguinOS-provided GMS product inheritance and register penguin_spes-cp2a-user with an rbe_auto build entrypoint (de1731d). Set the existing Settings maintainer resource to Chosumoru X Sehraan through SpesSettingsOverlay (538d7ae). Sync the two base-manifest GApps/Pixel dependencies missing from the checkout. Base manifest unchanged; full build pending. See GAPPS_USER_BUILD.md.
 
 GMS/Pixel dependency sync succeeded (0f51a54/b901073). First full GApps pass failed because stock lunch omitted AOSPA_BUILD after its barista failure, skipping kernel architecture/toolchain defaults and cascading into display header failures. User-aware local lunch wrapper 0e8bb54 corrects selection; incremental full RBE retry started 10:45 UTC. See GAPPS_USER_BUILD.md.
+
+Corrected pass reached target-files image generation. Moved five obsolete root firmware symlinks produced by the original misconfigured graph out of generated output; restored board configuration already disables them. No firmware or source policy removed. Full RBE packaging retry follows.
