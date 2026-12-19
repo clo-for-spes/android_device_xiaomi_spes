@@ -4,3 +4,6 @@ attribute spes_legacy_platform_app;
 
 # Android 17 codec-list domain is platform private, exported only by role.
 attribute spes_codec_list_reader;
+
+# Platform-private suspend daemon reads vendor fingerprint wakeup statistics.
+attribute spes_suspend_reader;

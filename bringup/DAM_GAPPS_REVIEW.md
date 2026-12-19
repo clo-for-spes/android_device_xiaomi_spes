@@ -80,3 +80,9 @@ labeled vendor_fingerprint_data_file; change it to fingerprint_vendor_data_file
 like adjacent /data/vendor/fpc and goodix, with 0770 system/system mode.
 Remove the attempted init allow instead of bypassing neverallows. Persist
 and legacy core-data paths keep their existing labels.
+
+Second policy pass confirms the GPP and fingerprint neverallow fixes. Vendor
+compilation also requires system_suspend to cross the Android 17 private
+domain boundary through a system_ext-public reader role; bind it privately
+and use that role for readonly fingerprint wakeup statistics. No private
+platform type is added to vendor policy.
