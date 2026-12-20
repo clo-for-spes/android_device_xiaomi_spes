@@ -1,0 +1,246 @@
+{
+  "identity": {
+    "login": "Sehraan",
+    "name": "Sehraan Manzoor",
+    "email": "93523756+Sehraan@users.noreply.github.com"
+  },
+  "excluded": [
+    "build/make",
+    "build/soong",
+    "prebuilts/remoteexecution-client",
+    "RBE host configuration and credentials"
+  ],
+  "preserved_upstream": [
+    "prebuilts/rust-toolchain/linux-x86",
+    "prebuilts/rust-toolchain/linux-musl-x86"
+  ],
+  "repositories": [
+    {
+      "path": "device/xiaomi/spes",
+      "local_commits_audited": 74,
+      "head_before": "1ba61a59a6898f2fe9d3dc457dabe3ffbd59b5f1",
+      "head_after": "1ba61a59a6898f2fe9d3dc457dabe3ffbd59b5f1",
+      "tree_unchanged": true,
+      "backup_ref": null,
+      "rewritten": []
+    },
+    {
+      "path": "device/xiaomi/sm6225-common",
+      "local_commits_audited": 7,
+      "head_before": "83392678145f5f14445d76fee585d3a0cd3666e0",
+      "head_after": "8acadb4aaa4d2b8aea5ec2f05f4c15d5da7e9f45",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "8aaab5c529cae1ca436fb9c74000244de871075d",
+          "new": "ba5e3e86578d60766e0b710ca7a7a7b2ba4346d4",
+          "subject": "fingerprint: Clear inherited HIDL sensor for the AIDL service"
+        },
+        {
+          "old": "7a7978dd046ebaeb671820b7ce5f82c5b14f02f0",
+          "new": "7a4de8e6ea213a030e7ba685d79e2fc551a6560b",
+          "subject": "sepolicy: Label fuel-gauge supply files as battery sysfs"
+        },
+        {
+          "old": "3f10c9476e0afd6547366dea2de7069fe8515d57",
+          "new": "5501301765d3eac10e0104e2b4bf047583cdb554",
+          "subject": "sepolicy: Keep recovery enforcing in diagnostic builds"
+        },
+        {
+          "old": "c378a990317dd2e2c5e392c52fab1b1c4f6db9d5",
+          "new": "2c4b4cbf690b2592742808959d3b2b56948b9549",
+          "subject": "gps: Select the HIDL-compatible Qualcomm location client"
+        },
+        {
+          "old": "125206bc335f52cf8b594a2fc0c1e5c0bec48087",
+          "new": "7467eb0bbabce17d423871ad99ebdf355d81c7a3",
+          "subject": "spes: keep statsd active and reduce graphics and sensor overhead"
+        },
+        {
+          "old": "e169a3586759e394216ed7a0e9550b1e17b1ce11",
+          "new": "140fa0498ff9b0970ff26d66329b7baf727d594f",
+          "subject": "spes: label Silead vendor data with the vendor fingerprint type"
+        },
+        {
+          "old": "83392678145f5f14445d76fee585d3a0cd3666e0",
+          "new": "8acadb4aaa4d2b8aea5ec2f05f4c15d5da7e9f45",
+          "subject": "spes: clear persisted sensor debug mode after property loading"
+        }
+      ]
+    },
+    {
+      "path": "hardware/xiaomi",
+      "local_commits_audited": 1,
+      "head_before": "bc5bbb29b6b7c5453996a958ca1253c66b93d342",
+      "head_after": "a36121b995a3953c6fcc541e10c88c701aa949ac",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "bc5bbb29b6b7c5453996a958ca1253c66b93d342",
+          "new": "a36121b995a3953c6fcc541e10c88c701aa949ac",
+          "subject": "fingerprint: Fall back to the standard default HAL module"
+        }
+      ]
+    },
+    {
+      "path": "hardware/qcom/display",
+      "local_commits_audited": 1,
+      "head_before": "9b91431335c7d2c0f91a43cef6b35133eb9aa49b",
+      "head_after": "b81e97cd6b83142b24372443171c6028984cca3f",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "9b91431335c7d2c0f91a43cef6b35133eb9aa49b",
+          "new": "b81e97cd6b83142b24372443171c6028984cca3f",
+          "subject": "gralloc: validate minimum allocation capacity instead of exact size"
+        }
+      ]
+    },
+    {
+      "path": "kernel/xiaomi/sm6225",
+      "local_commits_audited": 3,
+      "head_before": "8bd9c96a7e84fee8e969b2316f42b1ddccd67163",
+      "head_after": "8bd9c96a7e84fee8e969b2316f42b1ddccd67163",
+      "tree_unchanged": true,
+      "backup_ref": null,
+      "rewritten": []
+    },
+    {
+      "path": "vendor/xiaomi/spes",
+      "local_commits_audited": 1,
+      "head_before": "3e5e00c6bfb057fe3ef021d3a1fead9ae19a66af",
+      "head_after": "52b0f3b7b8e7caf3a2b31a0e176028140bd15863",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "3e5e00c6bfb057fe3ef021d3a1fead9ae19a66af",
+          "new": "52b0f3b7b8e7caf3a2b31a0e176028140bd15863",
+          "subject": "camera: Align relocated mialgocontrol ELF load segment"
+        }
+      ]
+    },
+    {
+      "path": "vendor/xiaomi/sm6225-common",
+      "local_commits_audited": 2,
+      "head_before": "2d962afdaad0cc390ef9d819a6bfe55115e21f0f",
+      "head_after": "09b7766fc292e186b41093ee5491faa57a03f4f0",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "2a12c9e3871f135175724092ab53449e8ea6e122",
+          "new": "84bf2d19a5d1c3d4a7f80855c4f4876647cbb516",
+          "subject": "gps: Supply compatible dual HIDL and AIDL location client from QSSI 15"
+        },
+        {
+          "old": "2d962afdaad0cc390ef9d819a6bfe55115e21f0f",
+          "new": "09b7766fc292e186b41093ee5491faa57a03f4f0",
+          "subject": "gps: Remove obsolete unused izat.xt.srv manifest dependency"
+        }
+      ]
+    },
+    {
+      "path": "frameworks/base",
+      "local_commits_audited": 1,
+      "head_before": "c5d022e99e1ca2a1d2358db23693dc9cde47d7d9",
+      "head_after": "b6b5ac2ba9e4ea4ad8a69d459d2df0a4ea2f0fc9",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "c5d022e99e1ca2a1d2358db23693dc9cde47d7d9",
+          "new": "b6b5ac2ba9e4ea4ad8a69d459d2df0a4ea2f0fc9",
+          "subject": "SystemUI: allow device opt-out of HEVC recording and query selected codec limits"
+        }
+      ]
+    },
+    {
+      "path": "system/core",
+      "local_commits_audited": 1,
+      "head_before": "0bc5bbaf32035ae6aa028ec935f27c8a4d645ef6",
+      "head_after": "2f8ac99c6c3671485a8a8184b266165b5694f699",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "0bc5bbaf32035ae6aa028ec935f27c8a4d645ef6",
+          "new": "2f8ac99c6c3671485a8a8184b266165b5694f699",
+          "subject": "init: Use command-line key length for fatal reboot target"
+        }
+      ]
+    },
+    {
+      "path": "system/zygote",
+      "local_commits_audited": 1,
+      "head_before": "ec5895ee0331a6eac410de5accdcd2635428479a",
+      "head_after": "b853d802c18aeef70298dd7e300e4689f840cdbf",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "ec5895ee0331a6eac410de5accdcd2635428479a",
+          "new": "b853d802c18aeef70298dd7e300e4689f840cdbf",
+          "subject": "zygote: Bound capability queries by the running kernel capability count"
+        }
+      ]
+    },
+    {
+      "path": "packages/modules/Connectivity",
+      "local_commits_audited": 6,
+      "head_before": "a09a331e29480847bd52b10e3886611d8e0edd32",
+      "head_after": "a09a331e29480847bd52b10e3886611d8e0edd32",
+      "tree_unchanged": true,
+      "backup_ref": null,
+      "rewritten": []
+    },
+    {
+      "path": "packages/modules/Bluetooth",
+      "local_commits_audited": 1,
+      "head_before": "288115cfff3d4049055f102f4e1f2d63bae5f2ca",
+      "head_after": "31e8564404eb812e474070f6c41a491e2d420870",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "288115cfff3d4049055f102f4e1f2d63bae5f2ca",
+          "new": "31e8564404eb812e474070f6c41a491e2d420870",
+          "subject": "ChannelSoundingTestApp: Wait for connect permission before enabling Bluetooth"
+        }
+      ]
+    },
+    {
+      "path": "hardware/interfaces",
+      "local_commits_audited": 1,
+      "head_before": "99118f1d353773f00d309daa2730ca599272dac6",
+      "head_after": "d2ac52dc5380ce1d0806dc000e71c7e0c03f0a42",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "99118f1d353773f00d309daa2730ca599272dac6",
+          "new": "d2ac52dc5380ce1d0806dc000e71c7e0c03f0a42",
+          "subject": "health: Unroll power supply BPF filter for legacy kernels"
+        }
+      ]
+    },
+    {
+      "path": "system/bpf",
+      "local_commits_audited": 1,
+      "head_before": "b72928b5446e970a8a4a5fde57a915f1b5c98694",
+      "head_after": "f37c0929a62b9f9555147ed49dd0e09e65ffce86",
+      "tree_unchanged": true,
+      "backup_ref": "refs/backup/spes-authorship-20261220T110118Z",
+      "rewritten": [
+        {
+          "old": "b72928b5446e970a8a4a5fde57a915f1b5c98694",
+          "new": "f37c0929a62b9f9555147ed49dd0e09e65ffce86",
+          "subject": "bpfloader: Honor minimum kernel for ring-buffer test object"
+        }
+      ]
+    }
+  ]
+}
