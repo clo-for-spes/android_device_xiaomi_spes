@@ -3,3 +3,6 @@ persist.oled.                   u:object_r:persist_oled_prop:s0
 ro.bpf.legacy_kernel u:object_r:spes_bpf_config_prop:s0 exact bool
 
 ro.bpf.ringbuf_output u:object_r:spes_bpf_config_prop:s0 exact bool
+
+# WindowManager and SystemUI both read the ROM's default blur capability.
+ro.custom.blur.enable u:object_r:surfaceflinger_prop:s0 exact bool

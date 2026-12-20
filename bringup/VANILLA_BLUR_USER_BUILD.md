@@ -16,3 +16,16 @@ outside product output first. Prior uploaded Drive fallbacks stay intact.
 Verify actual images for no bundled Play Store/GMS, enabled blur defaults,
 user properties, enforcing policy, partition size, mapper library and final
 OTA integrity. Phone blur and recording testing remains separate.
+
+Property access review found ro.custom.blur.enable had no exact label and
+would fall back to default_prop. Label it surfaceflinger_prop (exact bool),
+like the related SurfaceFlinger capability flags. Platform policy already
+permits domain reads of this public configuration type. No broad default_prop
+allow is added. Rebuild policy before finalizing both variants. Existing user
+blur preferences remain respected; this sets the fresh-install default.
+
+User subsequently requested both vanilla and GApps with blur, then removal
+of all older spes deliverables locally and in the dedicated Drive folder.
+Complete and verify both new OTAs before cleanup, keeping their checksum
+sidecars and a cleanup report. No shared ROM product change is required: its
+GMS override is conditional only on microG, which these builds exclude.
