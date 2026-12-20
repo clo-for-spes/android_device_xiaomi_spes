@@ -29,3 +29,12 @@ of all older spes deliverables locally and in the dedicated Drive folder.
 Complete and verify both new OTAs before cleanup, keeping their checksum
 sidecars and a cleanup report. No shared ROM product change is required: its
 GMS override is conditional only on microG, which these builds exclude.
+
+Reproducible selection uses TARGET_DISABLES_GMS ?= true in the device
+product and TARGET_INCLUDE_MICROG=false. Vanilla entrypoint exports
+TARGET_DISABLES_GMS=true, GApps exports false after rbe_auto and before lunch.
+Both keep TARGET_USES_BLUR=true. Both scripts default to installclean when
+switching flavor; SPES_INSTALLCLEAN=0 skips it for same-flavor policy retries.
+The first vanilla pass completed APK compilation/preoptimization, then was
+intentionally interrupted before OTA completion to include the property label.
+The following incremental full build reuses that successful compilation.

@@ -11,7 +11,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 $(call inherit-product, device/xiaomi/spes/device.mk)
 
 # Vanilla product, with device-declared background blur support.
-TARGET_DISABLES_GMS := true
+TARGET_DISABLES_GMS ?= true
+TARGET_INCLUDE_MICROG := false
 TARGET_USES_BLUR := true
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
