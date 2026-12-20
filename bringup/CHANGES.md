@@ -168,3 +168,7 @@ Postboot-fix OTA and matching boot-image ZIP uploaded to Drive with checksum sid
 ## December 20 screenlogs recording failure
 
 New logs confirm AVC fallback active and successful MP4 finalization, then mapper BAD_VALUE rejects imported playback/thumbnail buffers. Correct hardware/qcom/display capacity validation from exact equality to sufficient allocation size, preserving format/handle checks and rejecting invalid/undersized allocations (9b91431). Actual production-body host regression passes. See SCREENLOGS_RECORDING_REVIEW.md. Full RBE OTA validation pending.
+
+Mapper-fix GApps user OTA completed with rbe_auto at December 20 06:36:19 UTC, 06:34. Both 32-bit and 64-bit libraries verified inside vendor.img, capacity regression passes, enforcing policy retained, ZIP integrity and extracted boot hashes pass. Boot images unchanged; full OTA required. Upload and runtime phone validation pending. See SCREENLOGS_RECORDING_REVIEW.md.
+
+Mapper-fix OTA uploaded with checksum sidecar. Remote MD5 and anonymous public-link verification pass. Download recorded in SCREENLOGS_RECORDING_REVIEW.md. Runtime recording/playback remains to test on the phone.
