@@ -1,0 +1,68 @@
+{
+  "kept": [
+    "PenguinOS-spes-Android17-vanilla-user-blur-20261220.zip",
+    "PenguinOS-spes-Android17-GApps-user-blur-20261220.zip"
+  ],
+  "local_removed": [
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-GApps-user-20261219.zip",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-GApps-user-20261219.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-GApps-user-mapperfix-20261220.zip",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-GApps-user-mapperfix-20261220.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-GApps-user-postbootfix-20261219.zip",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-GApps-user-postbootfix-20261219.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-Android17-userdebug-zygote-btfix-20261219.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-GApps-user-images-20261219.zip",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-GApps-user-images-20261219.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-GApps-user-postbootfix-images-20261219.zip",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-GApps-user-postbootfix-images-20261219.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/PenguinOS-spes-userdebug-images-20261219.zip.sha256",
+    "/home/ubuntu/spes-build-archives/pre-vanilla-20261220/penguin_spes-ota.zip",
+    "/tmp/spes-dam-delivery/PenguinOS-spes-Android17-GApps-user-postbootfix-20261219.zip",
+    "/tmp/spes-dam-delivery/PenguinOS-spes-Android17-GApps-user-postbootfix-20261219.zip.sha256",
+    "/tmp/spes-dam-delivery/PenguinOS-spes-GApps-user-postbootfix-images-20261219.zip",
+    "/tmp/spes-dam-delivery/PenguinOS-spes-GApps-user-postbootfix-images-20261219.zip.sha256",
+    "/tmp/spes-gapps-user-delivery/PenguinOS-spes-Android17-GApps-user-20261219.zip.sha256",
+    "/tmp/spes-gapps-user-delivery/PenguinOS-spes-GApps-user-images-20261219.zip",
+    "/tmp/spes-gapps-user-delivery/PenguinOS-spes-GApps-user-images-20261219.zip.sha256",
+    "/tmp/spes-screenrecord-delivery/PenguinOS-spes-Android17-GApps-user-mapperfix-20261220.zip",
+    "/tmp/spes-screenrecord-delivery/PenguinOS-spes-Android17-GApps-user-mapperfix-20261220.zip.sha256",
+    "/tmp/spes-userdebug-delivery/PenguinOS-spes-Android17-userdebug-zygote-btfix-20261219.zip",
+    "/tmp/spes-userdebug-delivery/PenguinOS-spes-Android17-userdebug-zygote-btfix-20261219.zip.sha256",
+    "/tmp/spes-userdebug-delivery/PenguinOS-spes-userdebug-images-20261219.zip",
+    "/tmp/spes-userdebug-delivery/PenguinOS-spes-userdebug-images-20261219.zip.sha256",
+    "out/target/product/spes/penguin_spes-ota.zip"
+  ],
+  "temp_directories_removed": [
+    "/tmp/spes-dam-images",
+    "/tmp/spes-gapps-user-images",
+    "/tmp/spes-screenrecord-images",
+    "/tmp/spes-userdebug-images",
+    "/tmp/spes-dam-verify",
+    "/tmp/spes-gapps-user-verify",
+    "/tmp/spes-screenrecord-verify",
+    "out/spes-kernel-check"
+  ],
+  "drive_trashed": [
+    "PenguinOS-spes-Android17-GApps-user-20261219.zip",
+    "PenguinOS-spes-Android17-GApps-user-20261219.zip.sha256",
+    "PenguinOS-spes-Android17-GApps-user-mapperfix-20261220.zip",
+    "PenguinOS-spes-Android17-GApps-user-mapperfix-20261220.zip.sha256",
+    "PenguinOS-spes-Android17-GApps-user-postbootfix-20261219.zip",
+    "PenguinOS-spes-Android17-GApps-user-postbootfix-20261219.zip.sha256",
+    "PenguinOS-spes-Android17-userdebug-zygote-btfix-20261219.zip",
+    "PenguinOS-spes-Android17-userdebug-zygote-btfix-20261219.zip.sha256",
+    "PenguinOS-spes-GApps-user-images-20261219.zip",
+    "PenguinOS-spes-GApps-user-images-20261219.zip.sha256",
+    "PenguinOS-spes-GApps-user-postbootfix-images-20261219.zip",
+    "PenguinOS-spes-GApps-user-postbootfix-images-20261219.zip.sha256",
+    "PenguinOS-spes-userdebug-images-20261219.zip",
+    "PenguinOS-spes-userdebug-images-20261219.zip.sha256"
+  ],
+  "logical_bytes_removed": 24416329523,
+  "drive_remaining": [
+    "PenguinOS-spes-Android17-GApps-user-blur-20261220.zip",
+    "PenguinOS-spes-Android17-GApps-user-blur-20261220.zip.sha256",
+    "PenguinOS-spes-Android17-vanilla-user-blur-20261220.zip",
+    "PenguinOS-spes-Android17-vanilla-user-blur-20261220.zip.sha256"
+  ]
+}

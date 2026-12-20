@@ -176,3 +176,7 @@ Mapper-fix OTA uploaded with checksum sidecar. Remote MD5 and anonymous public-l
 ## Vanilla user with blur
 
 Set device TARGET_DISABLES_GMS=true and TARGET_USES_BLUR=true before PenguinOS product inheritance. Keep the 60px blur RRO, maintainer and mapper/hardware fixes. Full vanilla user OTA through rbe_auto with installclean and archived previous deliverables; verification pending. See VANILLA_BLUR_USER_BUILD.md.
+
+Both blur-enabled user OTAs completed with rbe_auto and passed actual-image content/property/policy checks, ZIP integrity and extracted boot partition hashes. Vanilla is free of GApps/microG; GApps includes Play Store, GSF and Play services. Both uploaded with checksum sidecars and public/remote hashes verified. User-authorized old-build cleanup follows, retaining the verified pair. See VANILLA_BLUR_USER_BUILD.md and cleanup report.
+
+Cleanup complete: removed 27 previous local archive/checksum files and eight temporary folders, and trashed 14 older Drive files. Only the new vanilla/GApps blur OTA pair plus checksum sidecars remain in the dedicated Drive folder. New local independent archives retained. Cleanup manifest committed as BLUR_BUILD_CLEANUP_20261220.json.
