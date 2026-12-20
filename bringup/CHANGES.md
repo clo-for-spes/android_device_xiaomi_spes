@@ -172,3 +172,7 @@ New logs confirm AVC fallback active and successful MP4 finalization, then mappe
 Mapper-fix GApps user OTA completed with rbe_auto at December 20 06:36:19 UTC, 06:34. Both 32-bit and 64-bit libraries verified inside vendor.img, capacity regression passes, enforcing policy retained, ZIP integrity and extracted boot hashes pass. Boot images unchanged; full OTA required. Upload and runtime phone validation pending. See SCREENLOGS_RECORDING_REVIEW.md.
 
 Mapper-fix OTA uploaded with checksum sidecar. Remote MD5 and anonymous public-link verification pass. Download recorded in SCREENLOGS_RECORDING_REVIEW.md. Runtime recording/playback remains to test on the phone.
+
+## Vanilla user with blur
+
+Set device TARGET_DISABLES_GMS=true and TARGET_USES_BLUR=true before PenguinOS product inheritance. Keep the 60px blur RRO, maintainer and mapper/hardware fixes. Full vanilla user OTA through rbe_auto with installclean and archived previous deliverables; verification pending. See VANILLA_BLUR_USER_BUILD.md.
